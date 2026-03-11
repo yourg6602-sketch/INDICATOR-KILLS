@@ -1,0 +1,2909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INDICATOR KILLS — Professional Trading Indicator Analysis</title>
+<meta name="description" content="Analyze TradingView indicators for accuracy, best timeframes, and performance. Compare RSI, MACD, Bollinger Bands, and more. Community reviews and ratings.">
+<meta name="keywords" content="TradingView indicators, RSI accuracy, MACD performance, trading indicators, indicator comparison, forex indicators, crypto indicators">
+<meta property="og:title" content="INDICATOR KILLS — Professional Trading Indicator Analysis">
+<meta property="og:description" content="Analyze and compare TradingView indicators. Accuracy across timeframes, community reviews, and expert insights.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+<!-- Schema Markup -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "INDICATOR KILLS",
+  "url": "https://indicatorkills.com",
+  "description": "Professional trading indicator analysis platform",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://indicatorkills.com/?search={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+
+<style>
+:root {
+  --bg-void: #030507;
+  --bg-deep: #070d12;
+  --bg-card: #0b1520;
+  --bg-card2: #0f1e2e;
+  --bg-hover: #142233;
+  --neon-cyan: #00e5ff;
+  --neon-green: #00ff88;
+  --neon-red: #ff2244;
+  --neon-orange: #ff6b00;
+  --neon-gold: #ffd700;
+  --neon-purple: #9d00ff;
+  --text-primary: #e8f4f8;
+  --text-secondary: #7a9eb5;
+  --text-dim: #3d6278;
+  --border: #0f2a3d;
+  --border-bright: #1a4a6b;
+  --grid: #0a1a26;
+  --font-display: 'Orbitron', monospace;
+  --font-body: 'Rajdhani', sans-serif;
+  --font-mono: 'Share Tech Mono', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-void);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  background-image:
+    linear-gradient(rgba(0,229,255,0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,229,255,0.015) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-deep); }
+::-webkit-scrollbar-thumb { background: var(--neon-cyan); border-radius: 3px; }
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  background: rgba(3,5,7,0.95);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border-bright);
+  padding: 0 2rem;
+  height: 64px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 900;
+  color: var(--neon-cyan);
+  text-decoration: none;
+  letter-spacing: 2px;
+  display: flex; align-items: center; gap: 10px;
+}
+
+.nav-logo .logo-icon {
+  width: 32px; height: 32px;
+  background: linear-gradient(135deg, var(--neon-cyan), var(--neon-green));
+  border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.9rem;
+}
+
+.nav-links {
+  display: flex; align-items: center; gap: 0.3rem;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 0.4rem 0.8rem;
+  border-radius: 4px;
+  transition: all 0.2s;
+  cursor: pointer;
+}
+
+.nav-links a:hover, .nav-links a.active {
+  color: var(--neon-cyan);
+  background: rgba(0,229,255,0.08);
+}
+
+.nav-btn {
+  background: linear-gradient(135deg, var(--neon-cyan), var(--neon-green));
+  color: #000 !important;
+  font-weight: 700 !important;
+  border-radius: 4px;
+  padding: 0.4rem 1rem !important;
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column; gap: 5px; cursor: pointer; padding: 4px;
+}
+.hamburger span {
+  display: block; width: 24px; height: 2px;
+  background: var(--neon-cyan); border-radius: 2px;
+  transition: all 0.3s;
+}
+
+/* ─── PAGES ─── */
+.page { display: none; padding-top: 64px; min-height: 100vh; }
+.page.active { display: block; }
+
+/* ─── HERO ─── */
+.hero {
+  padding: 5rem 2rem 4rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(0,229,255,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(0,229,255,0.1);
+  border: 1px solid rgba(0,229,255,0.3);
+  border-radius: 20px;
+  padding: 0.3rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--neon-cyan);
+  margin-bottom: 1.5rem;
+  letter-spacing: 1px;
+}
+
+.hero-badge .dot {
+  width: 6px; height: 6px;
+  background: var(--neon-green);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.8); }
+}
+
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 6vw, 4rem);
+  font-weight: 900;
+  line-height: 1.1;
+  margin-bottom: 1.2rem;
+  letter-spacing: -1px;
+}
+
+.hero h1 span {
+  background: linear-gradient(135deg, var(--neon-cyan), var(--neon-green));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero p {
+  font-size: 1.15rem;
+  color: var(--text-secondary);
+  max-width: 620px;
+  margin: 0 auto 2.5rem;
+  line-height: 1.7;
+  font-weight: 400;
+}
+
+/* ─── SEARCH BOX ─── */
+.search-container {
+  max-width: 700px;
+  margin: 0 auto 1.5rem;
+  position: relative;
+}
+
+.search-box {
+  display: flex;
+  background: var(--bg-card);
+  border: 1px solid var(--border-bright);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.search-box:focus-within {
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 0 3px rgba(0,229,255,0.1), 0 0 30px rgba(0,229,255,0.1);
+}
+
+.search-box input {
+  flex: 1;
+  background: none; border: none; outline: none;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  padding: 1rem 1.2rem;
+  min-width: 0;
+}
+
+.search-box input::placeholder { color: var(--text-dim); }
+
+.search-btn {
+  background: linear-gradient(135deg, var(--neon-cyan), var(--neon-green));
+  border: none; cursor: pointer;
+  padding: 0 1.5rem;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #000;
+  letter-spacing: 1px;
+  transition: opacity 0.2s;
+  white-space: nowrap;
+}
+
+.search-btn:hover { opacity: 0.85; }
+
+.search-tags {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem;
+  margin-top: 0.8rem;
+}
+
+.search-tag {
+  background: rgba(0,229,255,0.08);
+  border: 1px solid rgba(0,229,255,0.2);
+  border-radius: 20px;
+  padding: 0.2rem 0.8rem;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.search-tag:hover {
+  background: rgba(0,229,255,0.15);
+  color: var(--neon-cyan);
+  border-color: var(--neon-cyan);
+}
+
+/* ─── STATS BAR ─── */
+.stats-bar {
+  display: flex; justify-content: center; flex-wrap: wrap; gap: 2rem;
+  padding: 1.5rem 2rem;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: rgba(11,21,32,0.5);
+}
+
+.stat-item {
+  text-align: center;
+}
+
+.stat-num {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--neon-cyan);
+  line-height: 1;
+}
+
+.stat-label {
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 0.2rem;
+}
+
+/* ─── SECTIONS ─── */
+section {
+  padding: 3rem 2rem;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+.section-header {
+  display: flex; align-items: center; gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.section-header h2 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--text-primary);
+}
+
+.section-tag {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--neon-cyan);
+  background: rgba(0,229,255,0.08);
+  border: 1px solid rgba(0,229,255,0.2);
+  padding: 0.2rem 0.6rem;
+  border-radius: 3px;
+  letter-spacing: 1px;
+}
+
+/* ─── RESULT CARD ─── */
+#result-section {
+  display: none;
+  padding: 2rem;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+.result-header {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  flex-wrap: wrap; gap: 1.5rem;
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-bright);
+  border-radius: 10px;
+  border-left: 3px solid var(--neon-cyan);
+}
+
+.result-title {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--neon-cyan);
+  letter-spacing: 2px;
+}
+
+.result-meta {
+  display: flex; flex-wrap: wrap; gap: 0.8rem;
+  margin-top: 0.5rem;
+}
+
+.result-badge {
+  padding: 0.25rem 0.7rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.badge-trend { background: rgba(0,229,255,0.15); color: var(--neon-cyan); border: 1px solid rgba(0,229,255,0.3); }
+.badge-momentum { background: rgba(0,255,136,0.15); color: var(--neon-green); border: 1px solid rgba(0,255,136,0.3); }
+.badge-volatility { background: rgba(255,107,0,0.15); color: var(--neon-orange); border: 1px solid rgba(255,107,0,0.3); }
+.badge-scalping { background: rgba(157,0,255,0.15); color: var(--neon-purple); border: 1px solid rgba(157,0,255,0.3); }
+
+.accuracy-score {
+  text-align: right;
+}
+
+.accuracy-score .big-num {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.accuracy-score .big-num.good { color: var(--neon-green); }
+.accuracy-score .big-num.mid { color: var(--neon-orange); }
+.accuracy-score .big-num.low { color: var(--neon-red); }
+.accuracy-score .score-label { font-size: 0.8rem; color: var(--text-dim); margin-top: 0.2rem; }
+
+/* ─── GRID ─── */
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.2rem; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem; }
+.grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; }
+
+/* ─── CARD ─── */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.2rem;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.card:hover {
+  border-color: var(--border-bright);
+  transform: translateY(-2px);
+}
+
+.card-title {
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  margin-bottom: 0.8rem;
+}
+
+/* ─── TIMEFRAME TABLE ─── */
+.timeframe-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.6rem;
+}
+
+.tf-cell {
+  background: var(--bg-card2);
+  border-radius: 6px;
+  padding: 0.8rem 0.3rem;
+  text-align: center;
+  border: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s;
+}
+
+.tf-cell::before {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 3px;
+}
+
+.tf-cell.best { border-color: var(--neon-green); }
+.tf-cell.best::before { background: var(--neon-green); }
+.tf-cell.good::before { background: var(--neon-cyan); }
+.tf-cell.mid::before { background: var(--neon-orange); }
+.tf-cell.low::before { background: var(--neon-red); }
+
+.tf-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  margin-bottom: 0.4rem;
+}
+
+.tf-value {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.tf-cell.good .tf-value { color: var(--neon-cyan); }
+.tf-cell.best .tf-value { color: var(--neon-green); }
+.tf-cell.mid .tf-value { color: var(--neon-orange); }
+.tf-cell.low .tf-value { color: var(--neon-red); }
+
+.best-label {
+  display: inline-block;
+  font-size: 0.55rem;
+  background: var(--neon-green);
+  color: #000;
+  border-radius: 2px;
+  padding: 0.1rem 0.3rem;
+  margin-top: 0.3rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* ─── PROGRESS BAR ─── */
+.progress-bar {
+  background: var(--bg-card2);
+  border-radius: 4px;
+  height: 8px;
+  overflow: hidden;
+  margin-top: 0.4rem;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 1s ease;
+}
+
+.fill-green { background: linear-gradient(90deg, var(--neon-green), #00ff88aa); }
+.fill-cyan { background: linear-gradient(90deg, var(--neon-cyan), #00e5ffaa); }
+.fill-red { background: linear-gradient(90deg, var(--neon-red), #ff224488); }
+
+/* ─── ASSET BADGES ─── */
+.asset-grid { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+
+.asset-badge {
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.asset-badge.forex { background: rgba(0,229,255,0.12); color: var(--neon-cyan); border: 1px solid rgba(0,229,255,0.3); }
+.asset-badge.crypto { background: rgba(255,215,0,0.12); color: var(--neon-gold); border: 1px solid rgba(255,215,0,0.3); }
+.asset-badge.stocks { background: rgba(0,255,136,0.12); color: var(--neon-green); border: 1px solid rgba(0,255,136,0.3); }
+.asset-badge.futures { background: rgba(255,107,0,0.12); color: var(--neon-orange); border: 1px solid rgba(255,107,0,0.3); }
+
+/* ─── STAR RATING ─── */
+.stars { color: var(--neon-gold); font-size: 1.1rem; letter-spacing: 2px; }
+
+.sentiment-bar { margin-top: 0.8rem; }
+.sentiment-label { display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 0.4rem; }
+.sentiment-label .pos { color: var(--neon-green); }
+.sentiment-label .neg { color: var(--neon-red); }
+.sentiment-track {
+  height: 10px; background: rgba(255,34,68,0.3);
+  border-radius: 5px; overflow: hidden;
+}
+.sentiment-pos {
+  height: 100%;
+  background: linear-gradient(90deg, var(--neon-green), var(--neon-cyan));
+  border-radius: 5px;
+  transition: width 1s ease;
+}
+
+/* ─── INDICATOR CARDS ─── */
+.indicator-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.2rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+
+.indicator-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--neon-cyan), var(--neon-green));
+  opacity: 0; transition: opacity 0.2s;
+}
+
+.indicator-card:hover {
+  border-color: rgba(0,229,255,0.4);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 30px rgba(0,229,255,0.1);
+}
+
+.indicator-card:hover::before { opacity: 1; }
+
+.ind-name {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+}
+
+.ind-fullname {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.8rem;
+}
+
+.ind-footer {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-top: 0.8rem;
+}
+
+.ind-accuracy {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.ind-accuracy.high { color: var(--neon-green); }
+.ind-accuracy.mid { color: var(--neon-orange); }
+
+.ind-type {
+  font-size: 0.72rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 3px;
+  background: rgba(0,229,255,0.1);
+  color: var(--neon-cyan);
+  border: 1px solid rgba(0,229,255,0.2);
+}
+
+/* ─── COMPARISON TOOL ─── */
+.comparison-wrapper {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 1rem;
+  align-items: start;
+}
+
+.vs-divider {
+  display: flex; align-items: center; justify-content: center;
+  padding-top: 3rem;
+}
+
+.vs-circle {
+  width: 50px; height: 50px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--neon-cyan), var(--neon-green));
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 900;
+  color: #000;
+}
+
+.compare-select {
+  background: var(--bg-card);
+  border: 1px solid var(--border-bright);
+  border-radius: 6px;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  padding: 0.8rem;
+  width: 100%;
+  outline: none;
+  cursor: pointer;
+  margin-bottom: 1rem;
+}
+
+.compare-select:focus {
+  border-color: var(--neon-cyan);
+}
+
+.compare-select option { background: var(--bg-card2); }
+
+/* ─── CHART ─── */
+.chart-container {
+  position: relative;
+  height: 200px;
+  padding: 1rem 0;
+}
+
+.chart-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  height: 100%;
+  padding: 0 0.5rem;
+}
+
+.chart-bar-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  justify-content: flex-end;
+  gap: 0.3rem;
+}
+
+.chart-bar {
+  width: 100%;
+  border-radius: 4px 4px 0 0;
+  position: relative;
+  transition: height 1s cubic-bezier(0.34,1.56,0.64,1);
+  min-height: 4px;
+}
+
+.chart-bar::after {
+  content: attr(data-val);
+  position: absolute;
+  top: -20px; left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.bar-tf {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--text-dim);
+}
+
+/* ─── REVIEWS ─── */
+.review-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.2rem;
+  margin-bottom: 1rem;
+  transition: border-color 0.2s;
+}
+
+.review-card:hover { border-color: var(--border-bright); }
+
+.review-header {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 0.6rem;
+}
+
+.reviewer-name {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  color: var(--neon-cyan);
+}
+
+.review-date { font-size: 0.75rem; color: var(--text-dim); }
+
+.review-text {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+/* ─── REVIEW FORM ─── */
+.review-form {
+  background: var(--bg-card);
+  border: 1px solid var(--border-bright);
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.form-title {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  letter-spacing: 2px;
+  color: var(--neon-cyan);
+  margin-bottom: 1rem;
+}
+
+.form-group { margin-bottom: 1rem; }
+
+.form-label {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.3rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.form-input, .form-textarea, .form-select {
+  width: 100%;
+  background: var(--bg-card2);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  padding: 0.7rem 0.9rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.form-input:focus, .form-textarea:focus, .form-select:focus {
+  border-color: var(--neon-cyan);
+}
+
+.form-textarea { resize: vertical; min-height: 80px; }
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--neon-cyan), var(--neon-green));
+  border: none;
+  border-radius: 5px;
+  color: #000;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  padding: 0.7rem 1.5rem;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.btn-primary:hover { opacity: 0.85; transform: translateY(-1px); }
+
+.btn-secondary {
+  background: transparent;
+  border: 1px solid var(--border-bright);
+  border-radius: 5px;
+  color: var(--text-secondary);
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  padding: 0.7rem 1.5rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-secondary:hover {
+  border-color: var(--neon-cyan);
+  color: var(--neon-cyan);
+}
+
+/* ─── FAQ ─── */
+.faq-item {
+  border-bottom: 1px solid var(--border);
+  padding: 1.2rem 0;
+}
+
+.faq-question {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: color 0.2s;
+}
+
+.faq-question:hover { color: var(--neon-cyan); }
+
+.faq-arrow {
+  font-size: 1.2rem;
+  color: var(--neon-cyan);
+  transition: transform 0.3s;
+  font-weight: 300;
+}
+
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, padding 0.3s;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.faq-item.open .faq-arrow { transform: rotate(45deg); }
+.faq-item.open .faq-answer { max-height: 300px; padding-top: 0.8rem; }
+
+/* ─── BLOG CARDS ─── */
+.blog-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.blog-card:hover {
+  border-color: rgba(0,229,255,0.3);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.blog-img {
+  height: 140px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.blog-body { padding: 1rem; }
+
+.blog-cat {
+  font-size: 0.7rem;
+  color: var(--neon-cyan);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+}
+
+.blog-title {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.4;
+  margin-bottom: 0.5rem;
+}
+
+.blog-excerpt {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.blog-meta {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-top: 0.8rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--border);
+}
+
+.blog-read { font-size: 0.75rem; color: var(--text-dim); }
+.blog-read-btn { font-size: 0.75rem; color: var(--neon-cyan); font-weight: 600; }
+
+/* ─── NEWSLETTER ─── */
+.newsletter-section {
+  background: linear-gradient(135deg, rgba(0,229,255,0.05), rgba(0,255,136,0.05));
+  border: 1px solid rgba(0,229,255,0.2);
+  border-radius: 12px;
+  padding: 3rem;
+  text-align: center;
+  margin: 2rem 0;
+}
+
+.newsletter-section h2 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--text-primary);
+  margin-bottom: 0.8rem;
+}
+
+.newsletter-section p {
+  color: var(--text-secondary);
+  margin-bottom: 1.5rem;
+}
+
+.newsletter-form {
+  display: flex;
+  max-width: 420px;
+  margin: 0 auto;
+  gap: 0;
+}
+
+.newsletter-form input {
+  flex: 1;
+  background: var(--bg-card);
+  border: 1px solid var(--border-bright);
+  border-right: none;
+  border-radius: 6px 0 0 6px;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  padding: 0.8rem 1rem;
+  outline: none;
+  min-width: 0;
+}
+
+.newsletter-form input:focus { border-color: var(--neon-cyan); }
+
+.newsletter-form button {
+  background: linear-gradient(135deg, var(--neon-cyan), var(--neon-green));
+  border: none;
+  border-radius: 0 6px 6px 0;
+  color: #000;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding: 0.8rem 1.2rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* ─── EDUCATIONAL ─── */
+.edu-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.5rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.edu-card:hover {
+  border-color: rgba(0,229,255,0.3);
+  transform: translateY(-2px);
+}
+
+.edu-icon {
+  font-size: 2rem;
+  margin-bottom: 0.8rem;
+}
+
+.edu-title {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+}
+
+.edu-desc {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* ─── FULL BLOG PAGE ─── */
+.blog-content {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.blog-content h1 {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.3;
+  margin-bottom: 1rem;
+}
+
+.blog-content .blog-info {
+  display: flex; gap: 1rem; flex-wrap: wrap;
+  font-size: 0.8rem; color: var(--text-dim);
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.blog-content h2 {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--neon-cyan);
+  margin: 2rem 0 0.8rem;
+  letter-spacing: 1px;
+}
+
+.blog-content p {
+  color: var(--text-secondary);
+  line-height: 1.8;
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+}
+
+.blog-content .highlight-box {
+  background: rgba(0,229,255,0.05);
+  border-left: 3px solid var(--neon-cyan);
+  padding: 1rem 1.2rem;
+  margin: 1.5rem 0;
+  border-radius: 0 6px 6px 0;
+}
+
+.blog-content .highlight-box p { margin: 0; }
+
+/* ─── DASHBOARD ─── */
+.user-dashboard {
+  padding: 2rem;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 1.5rem;
+}
+
+.dash-sidebar {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.2rem;
+  height: fit-content;
+}
+
+.dash-avatar {
+  width: 60px; height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--neon-cyan), var(--neon-green));
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #000;
+  margin: 0 auto 1rem;
+}
+
+.dash-username {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  text-align: center;
+  color: var(--text-primary);
+  margin-bottom: 0.3rem;
+}
+
+.dash-tier {
+  text-align: center;
+  font-size: 0.7rem;
+  color: var(--neon-cyan);
+  margin-bottom: 1.2rem;
+  font-family: var(--font-mono);
+}
+
+.dash-nav { list-style: none; }
+.dash-nav li a {
+  display: flex; align-items: center; gap: 0.7rem;
+  padding: 0.7rem 0.8rem;
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 0.85rem;
+  border-radius: 5px;
+  transition: all 0.2s;
+  cursor: pointer;
+}
+.dash-nav li a:hover, .dash-nav li a.active {
+  background: rgba(0,229,255,0.08);
+  color: var(--neon-cyan);
+}
+
+.fav-indicator {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0.8rem;
+  background: var(--bg-card2);
+  border-radius: 6px;
+  margin-bottom: 0.6rem;
+  border: 1px solid var(--border);
+}
+
+.fav-name {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  color: var(--text-primary);
+}
+
+.fav-score {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  color: var(--neon-green);
+  font-weight: 700;
+}
+
+/* ─── PREMIUM SECTION ─── */
+.premium-card {
+  background: linear-gradient(135deg, rgba(157,0,255,0.1), rgba(0,229,255,0.05));
+  border: 1px solid rgba(157,0,255,0.3);
+  border-radius: 10px;
+  padding: 2rem;
+  text-align: center;
+}
+
+.premium-title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--neon-purple), var(--neon-cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 1rem;
+}
+
+.premium-price {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: var(--text-primary);
+  margin-bottom: 0.3rem;
+}
+
+.premium-price span { font-size: 1rem; color: var(--text-dim); }
+
+.premium-features {
+  list-style: none;
+  margin: 1.5rem 0;
+  text-align: left;
+}
+
+.premium-features li {
+  padding: 0.5rem 0;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  display: flex; align-items: center; gap: 0.7rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.premium-features li::before {
+  content: '✓';
+  color: var(--neon-green);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.btn-premium {
+  background: linear-gradient(135deg, var(--neon-purple), var(--neon-cyan));
+  border: none;
+  border-radius: 6px;
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  padding: 0.9rem 2rem;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.btn-premium:hover { opacity: 0.85; }
+
+/* ─── DISCLAIMER BANNER ─── */
+.disclaimer-banner {
+  background: rgba(255,107,0,0.08);
+  border: 1px solid rgba(255,107,0,0.2);
+  border-radius: 6px;
+  padding: 0.8rem 1.2rem;
+  font-size: 0.8rem;
+  color: var(--neon-orange);
+  margin-bottom: 1.5rem;
+  display: flex; align-items: center; gap: 0.6rem;
+}
+
+/* ─── AFFILIATE SECTION ─── */
+.affiliate-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.2rem;
+  display: flex; align-items: center; gap: 1rem;
+  transition: border-color 0.2s;
+}
+
+.affiliate-card:hover { border-color: var(--neon-cyan); }
+
+.affiliate-logo {
+  width: 50px; height: 50px;
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem;
+  background: var(--bg-card2);
+  flex-shrink: 0;
+}
+
+.affiliate-name {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  color: var(--text-primary);
+  margin-bottom: 0.3rem;
+}
+
+.affiliate-desc {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.affiliate-btn {
+  margin-left: auto;
+  background: transparent;
+  border: 1px solid var(--neon-cyan);
+  border-radius: 4px;
+  color: var(--neon-cyan);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.4rem 0.8rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.affiliate-btn:hover {
+  background: var(--neon-cyan);
+  color: #000;
+}
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--bg-deep);
+  border-top: 1px solid var(--border);
+  padding: 3rem 2rem 1.5rem;
+  margin-top: 4rem;
+}
+
+.footer-grid {
+  max-width: 1300px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.footer-brand h3 {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--neon-cyan);
+  margin-bottom: 0.8rem;
+}
+
+.footer-brand p {
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+.footer-col h4 {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.footer-col a {
+  display: block;
+  color: var(--text-dim);
+  text-decoration: none;
+  font-size: 0.85rem;
+  padding: 0.25rem 0;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.footer-col a:hover { color: var(--neon-cyan); }
+
+.footer-bottom {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  color: var(--text-dim);
+}
+
+/* ─── NOTIFICATIONS ─── */
+.toast {
+  position: fixed;
+  bottom: 2rem; right: 2rem;
+  background: var(--bg-card);
+  border: 1px solid var(--neon-green);
+  border-radius: 6px;
+  padding: 0.8rem 1.2rem;
+  font-size: 0.85rem;
+  color: var(--neon-green);
+  z-index: 9999;
+  transform: translateY(100px);
+  opacity: 0;
+  transition: all 0.3s;
+  box-shadow: 0 4px 20px rgba(0,255,136,0.2);
+}
+
+.toast.show { transform: translateY(0); opacity: 1; }
+
+/* ─── LOADING ─── */
+.loading-dots {
+  display: flex; gap: 0.4rem; align-items: center; justify-content: center;
+  padding: 2rem;
+}
+
+.loading-dots span {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--neon-cyan);
+  animation: bounce 1.2s infinite ease-in-out;
+}
+
+.loading-dots span:nth-child(2) { animation-delay: 0.2s; }
+.loading-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); opacity: 0.4; }
+  50% { transform: translateY(-8px); opacity: 1; }
+}
+
+/* ─── SCANNER EFFECT ─── */
+.scan-line {
+  position: absolute;
+  left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--neon-cyan), transparent);
+  opacity: 0.3;
+  animation: scan 3s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes scan {
+  0% { top: 0; }
+  100% { top: 100%; }
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 900px) {
+  .nav-links { display: none; }
+  .nav-links.open {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 64px; left: 0; right: 0;
+    background: rgba(3,5,7,0.98);
+    padding: 1rem;
+    border-bottom: 1px solid var(--border);
+    gap: 0.2rem;
+  }
+  .hamburger { display: flex; }
+  .comparison-wrapper { grid-template-columns: 1fr; }
+  .vs-divider { padding: 0; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .dashboard-grid { grid-template-columns: 1fr; }
+  .timeframe-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .footer-grid { grid-template-columns: 1fr; }
+  .result-header { flex-direction: column; }
+  .accuracy-score { text-align: left; }
+  .newsletter-form { flex-direction: column; }
+  .newsletter-form input { border-radius: 6px; border-right: 1px solid var(--border-bright); }
+  .newsletter-form button { border-radius: 6px; }
+}
+
+/* ─── CONTACT FORM ─── */
+.contact-wrapper {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+/* ─── LEGAL PAGES ─── */
+.legal-content {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+.legal-content h1 {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  color: var(--neon-cyan);
+  margin-bottom: 1.5rem;
+}
+.legal-content h2 {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--text-primary);
+  margin: 1.5rem 0 0.5rem;
+  letter-spacing: 1px;
+}
+.legal-content p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin-bottom: 0.8rem;
+}
+.legal-content a { color: var(--neon-cyan); }
+</style>
+</head>
+<body>
+
+<!-- ─── NAVIGATION ─── -->
+<nav>
+  <a class="nav-logo" onclick="showPage('home')">
+    <div class="logo-icon">📡</div>
+    INDICATOR <span style="color:#00ff88">KILLS</span>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a onclick="showPage('home'); closeNav()" class="active" id="nav-home">Home</a></li>
+    <li><a onclick="showPage('indicators'); closeNav()" id="nav-indicators">Indicators</a></li>
+    <li><a onclick="showPage('dashboard'); closeNav()" id="nav-dashboard">Dashboard</a></li>
+    <li><a onclick="showPage('compare'); closeNav()" id="nav-compare">Compare</a></li>
+    <li><a onclick="showPage('education'); closeNav()" id="nav-education">Education</a></li>
+    <li><a onclick="showPage('faq'); closeNav()" id="nav-faq">FAQ</a></li>
+    <li><a onclick="showPage('contact'); closeNav()" id="nav-contact">Contact</a></li>
+    <li><a class="nav-btn" onclick="showPage('dashboard'); closeNav()">🔐 Sign In</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- HOME PAGE -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="page active" id="page-home">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="scan-line"></div>
+    <div class="hero-badge">
+      <span class="dot"></span>
+      LIVE INDICATOR ANALYSIS ENGINE
+    </div>
+    <h1>Decode Every<br><span>Trading Indicator</span></h1>
+    <p>Analyze accuracy, compare timeframes, and discover which TradingView indicators actually perform. Data-driven insights powered by community intelligence.</p>
+
+    <div class="search-container">
+      <div class="search-box">
+        <input type="text" id="mainSearch" placeholder="Enter indicator name (e.g., RSI, MACD, Bollinger Bands...)" onkeydown="if(event.key==='Enter') analyzeIndicator()">
+        <button class="search-btn" onclick="analyzeIndicator()">ANALYZE →</button>
+      </div>
+      <div class="search-tags">
+        <span class="search-tag" onclick="quickSearch('RSI')">RSI</span>
+        <span class="search-tag" onclick="quickSearch('MACD')">MACD</span>
+        <span class="search-tag" onclick="quickSearch('Bollinger Bands')">Bollinger Bands</span>
+        <span class="search-tag" onclick="quickSearch('Ichimoku')">Ichimoku</span>
+        <span class="search-tag" onclick="quickSearch('VWAP')">VWAP</span>
+        <span class="search-tag" onclick="quickSearch('Stochastic')">Stochastic</span>
+        <span class="search-tag" onclick="quickSearch('ATR')">ATR</span>
+        <span class="search-tag" onclick="quickSearch('EMA')">EMA</span>
+      </div>
+    </div>
+
+    <div class="disclaimer-banner" style="max-width:700px;margin:1rem auto 0;">
+      ⚠️ Accuracy data is based on historical analysis. Past performance does not guarantee future results. Not financial advice.
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-bar">
+    <div class="stat-item">
+      <div class="stat-num" id="cnt-indicators">247</div>
+      <div class="stat-label">Indicators Tracked</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">18,400+</div>
+      <div class="stat-label">Community Reviews</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">6</div>
+      <div class="stat-label">Timeframes Analyzed</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">4</div>
+      <div class="stat-label">Asset Classes</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">98%</div>
+      <div class="stat-label">User Satisfaction</div>
+    </div>
+  </div>
+
+  <!-- ANALYSIS RESULT -->
+  <div id="result-section">
+    <div class="disclaimer-banner">
+      ⚠️ All accuracy figures are based on historical backtesting and community analysis. Always conduct your own research before trading.
+    </div>
+    <div id="result-content"></div>
+  </div>
+
+  <!-- POPULAR INDICATORS -->
+  <section>
+    <div class="section-header">
+      <h2>POPULAR INDICATORS</h2>
+      <span class="section-tag">TOP RATED</span>
+    </div>
+    <div class="grid-4" id="popularGrid"></div>
+    <div style="text-align:center;margin-top:1.5rem;">
+      <button class="btn-secondary" onclick="showPage('indicators')">VIEW ALL INDICATORS →</button>
+    </div>
+  </section>
+
+  <!-- COMPARISON PROMO -->
+  <section>
+    <div style="background:var(--bg-card);border:1px solid var(--border-bright);border-radius:10px;padding:2.5rem;text-align:center;position:relative;overflow:hidden;">
+      <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%, rgba(0,229,255,0.06),transparent 70%);pointer-events:none;"></div>
+      <div style="font-family:var(--font-display);font-size:0.75rem;letter-spacing:3px;color:var(--neon-cyan);margin-bottom:0.8rem;">NEW FEATURE</div>
+      <h2 style="font-family:var(--font-display);font-size:1.5rem;margin-bottom:0.8rem;">Compare Any Two Indicators</h2>
+      <p style="color:var(--text-secondary);margin-bottom:1.5rem;max-width:500px;margin-left:auto;margin-right:auto;">Side-by-side accuracy, timeframe performance, and community sentiment analysis.</p>
+      <button class="btn-primary" onclick="showPage('compare')">OPEN COMPARISON TOOL</button>
+    </div>
+  </section>
+
+  <!-- RECENT BLOGS PREVIEW -->
+  <section>
+    <div class="section-header">
+      <h2>LATEST INSIGHTS</h2>
+      <span class="section-tag">BLOG</span>
+    </div>
+    <div class="grid-3" id="blogPreviewGrid"></div>
+    <div style="text-align:center;margin-top:1.5rem;">
+      <button class="btn-secondary" onclick="showPage('blogs')">ALL ARTICLES →</button>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section>
+    <div class="newsletter-section">
+      <div style="font-size:2rem;margin-bottom:0.8rem;">📬</div>
+      <h2>Weekly Indicator Insights</h2>
+      <p>Get the best performing indicators, market analysis, and trading tips — straight to your inbox every Monday.</p>
+      <div class="newsletter-form">
+        <input type="email" placeholder="your@email.com" id="nlEmail">
+        <button onclick="subscribeNewsletter()">SUBSCRIBE FREE</button>
+      </div>
+      <p style="font-size:0.75rem;color:var(--text-dim);margin-top:0.8rem;">No spam. Unsubscribe anytime.</p>
+    </div>
+  </section>
+
+  <!-- AFFILIATE BROKERS -->
+  <section>
+    <div class="section-header">
+      <h2>PARTNER PLATFORMS</h2>
+      <span class="section-tag">AFFILIATE</span>
+    </div>
+    <p style="color:var(--text-dim);font-size:0.8rem;margin-bottom:1.5rem;">* Affiliate links. We may receive compensation. Trading involves risk.</p>
+    <div class="grid-2" id="affiliateGrid"></div>
+  </section>
+
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- INDICATORS PAGE -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="page" id="page-indicators">
+  <section style="max-width:1300px;margin:0 auto;">
+    <div class="section-header">
+      <h2>INDICATOR DATABASE</h2>
+      <span class="section-tag">247 INDICATORS</span>
+    </div>
+
+    <!-- Filter Bar -->
+    <div style="display:flex;flex-wrap:wrap;gap:0.8rem;margin-bottom:1.5rem;align-items:center;">
+      <div class="search-box" style="flex:1;min-width:200px;max-width:350px;">
+        <input type="text" placeholder="Search indicators..." id="indSearch" oninput="filterIndicators()">
+      </div>
+      <select class="form-select" style="width:auto;" id="indCat" onchange="filterIndicators()">
+        <option value="">All Types</option>
+        <option value="Trend">Trend</option>
+        <option value="Momentum">Momentum</option>
+        <option value="Volatility">Volatility</option>
+        <option value="Volume">Volume</option>
+        <option value="Oscillator">Oscillator</option>
+      </select>
+      <select class="form-select" style="width:auto;" id="indAsset" onchange="filterIndicators()">
+        <option value="">All Assets</option>
+        <option value="Forex">Forex</option>
+        <option value="Crypto">Crypto</option>
+        <option value="Stocks">Stocks</option>
+        <option value="Futures">Futures</option>
+      </select>
+    </div>
+
+    <div class="grid-4" id="allIndicatorsGrid"></div>
+  </section>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- DASHBOARD PAGE -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="page" id="page-dashboard">
+  <div class="user-dashboard">
+    <div class="section-header">
+      <h2>USER DASHBOARD</h2>
+      <span class="section-tag">FREE ACCOUNT</span>
+    </div>
+
+    <div class="dashboard-grid">
+      <div class="dash-sidebar">
+        <div class="dash-avatar">TR</div>
+        <div class="dash-username">Trader_Radar</div>
+        <div class="dash-tier">⭐ FREE MEMBER</div>
+        <ul class="dash-nav">
+          <li><a class="active">📊 My Watchlist</a></li>
+          <li><a onclick="">🔔 Alerts</a></li>
+          <li><a onclick="">📈 Performance</a></li>
+          <li><a onclick="showPremiumModal()">👑 Go Premium</a></li>
+          <li><a onclick="showPage('compare')">⚖️ Compare Tool</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="card" style="margin-bottom:1.5rem;">
+          <div class="card-title">MY FAVORITE INDICATORS</div>
+          <div id="favIndicators"></div>
+          <button class="btn-secondary" style="margin-top:1rem;width:100%;" onclick="showPage('indicators')">+ ADD INDICATORS</button>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">TOP PERFORMING TODAY</div>
+            <div style="margin-top:0.5rem;" id="topPerforming"></div>
+          </div>
+          <div class="card">
+            <div class="card-title">RECENT ACTIVITY</div>
+            <div style="margin-top:0.5rem;" id="recentActivity"></div>
+          </div>
+        </div>
+
+        <div style="margin-top:1.5rem;">
+          <div class="premium-card">
+            <div class="premium-title">⚡ PREMIUM ACCESS</div>
+            <div class="premium-price">$19<span>/month</span></div>
+            <ul class="premium-features">
+              <li>Advanced AI-powered accuracy analysis</li>
+              <li>Real-time indicator alerts & notifications</li>
+              <li>Unlimited indicator comparisons</li>
+              <li>Exclusive premium strategy guides</li>
+              <li>Priority community support</li>
+              <li>Custom indicator watchlists</li>
+            </ul>
+            <button class="btn-premium" onclick="showToast('Coming soon! Join our waitlist via the newsletter.')">UPGRADE NOW</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- COMPARE PAGE -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="page" id="page-compare">
+  <section style="max-width:1300px;margin:0 auto;">
+    <div class="section-header">
+      <h2>COMPARISON TOOL</h2>
+      <span class="section-tag">SIDE BY SIDE</span>
+    </div>
+    <div class="disclaimer-banner">⚠️ Comparison based on historical data and community reviews. Not financial advice.</div>
+
+    <div class="comparison-wrapper">
+      <div>
+        <select class="compare-select" id="cmp1" onchange="runComparison()">
+          <option value="">— Select Indicator A —</option>
+        </select>
+        <div id="cmpCardA"></div>
+      </div>
+      <div class="vs-divider">
+        <div class="vs-circle">VS</div>
+      </div>
+      <div>
+        <select class="compare-select" id="cmp2" onchange="runComparison()">
+          <option value="">— Select Indicator B —</option>
+        </select>
+        <div id="cmpCardB"></div>
+      </div>
+    </div>
+
+    <div id="cmpResult" style="margin-top:2rem;"></div>
+  </section>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- EDUCATION PAGE -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="page" id="page-education">
+  <section style="max-width:1300px;margin:0 auto;">
+    <div class="section-header">
+      <h2>EDUCATION CENTER</h2>
+      <span class="section-tag">LEARN TO TRADE</span>
+    </div>
+    <div class="grid-3" id="eduGrid"></div>
+  </section>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- FAQ PAGE -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="page" id="page-faq">
+  <section style="max-width:900px;margin:0 auto;">
+    <div class="section-header">
+      <h2>FREQUENTLY ASKED QUESTIONS</h2>
+    </div>
+    <div id="faqList"></div>
+  </section>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- CONTACT PAGE -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="page" id="page-contact">
+  <div class="contact-wrapper">
+    <div class="section-header">
+      <h2>CONTACT US</h2>
+    </div>
+    <p style="color:var(--text-secondary);margin-bottom:2rem;">Questions, feedback, or business inquiries? We'd love to hear from you.</p>
+
+    <div class="review-form">
+      <div class="form-title">SEND MESSAGE</div>
+      <div class="form-group">
+        <label class="form-label">Name</label>
+        <input class="form-input" type="text" placeholder="Your name" id="ctName">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input class="form-input" type="email" placeholder="your@email.com" id="ctEmail">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Subject</label>
+        <select class="form-select" id="ctSubject">
+          <option>General Inquiry</option>
+          <option>Technical Issue</option>
+          <option>Business Partnership</option>
+          <option>Sponsored Post</option>
+          <option>Feedback</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Message</label>
+        <textarea class="form-textarea" placeholder="Your message..." id="ctMsg" rows="5"></textarea>
+      </div>
+      <button class="btn-primary" onclick="sendContact()">SEND MESSAGE →</button>
+    </div>
+
+    <p style="color:var(--text-dim);font-size:0.85rem;margin-top:1.5rem;">
+      Or email directly: <a href="/cdn-cgi/l/email-protection#01626e6f7560627541686f65686260756e7373606560732f626e6c" style="color:var(--neon-cyan);"><span class="__cf_email__" data-cfemail="2c4f4342584d4f586c454248454f4d58435e5e4d484d5e024f4341">[email&#160;protected]</span></a>
+    </p>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- BLOGS PAGE -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="page" id="page-blogs">
+  <section style="max-width:1300px;margin:0 auto;">
+    <div class="section-header">
+      <h2>TRADING INSIGHTS BLOG</h2>
+      <span class="section-tag">SEO OPTIMIZED</span>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1.5rem;">
+      <button class="search-tag active-tag" onclick="filterBlogs('all',this)" style="color:var(--neon-cyan);">All</button>
+      <button class="search-tag" onclick="filterBlogs('Forex',this)">Forex</button>
+      <button class="search-tag" onclick="filterBlogs('Crypto',this)">Crypto</button>
+      <button class="search-tag" onclick="filterBlogs('Stocks',this)">Stocks</button>
+      <button class="search-tag" onclick="filterBlogs('Futures',this)">Futures</button>
+      <button class="search-tag" onclick="filterBlogs('Strategy',this)">Strategy</button>
+    </div>
+
+    <div class="grid-3" id="allBlogsGrid"></div>
+  </section>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SINGLE BLOG PAGE -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="page" id="page-blog-single">
+  <div id="singleBlogContent"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- LEGAL PAGES -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="page" id="page-disclaimer">
+  <div class="legal-content">
+    <h1>⚠️ Disclaimer</h1>
+    <p>The information provided on <strong>INDICATOR KILLS</strong> is for educational and informational purposes only.</p>
+    <h2>No Financial Advice</h2>
+    <p>INDICATOR KILLS does not provide investment, trading, or financial advice. All content is intended for general educational use. Nothing on this website should be construed as professional financial advice.</p>
+    <h2>Accuracy of Data</h2>
+    <p>Historical accuracy data and reviews are based on community input and analysis. Past performance does not guarantee future results. Trading indicators may perform differently across market conditions.</p>
+    <h2>Risk Warning</h2>
+    <p>Trading in Forex, Crypto, Stocks, and Futures involves significant risk of loss. Users should conduct their own research and consult with a licensed financial advisor before making any financial decisions.</p>
+    <h2>Third-Party Links</h2>
+    <p>Our website may contain affiliate links or advertisements. We are not responsible for the content, products, or practices of third-party websites. Compensation may be received for referrals.</p>
+    <h2>Liability</h2>
+    <p>INDICATOR KILLS and its team are not liable for any losses or damages arising from the use of information provided on this site. Use this platform at your own risk.</p>
+    <h2>Contact Us</h2>
+    <p>If you have questions about this disclaimer, please contact us at <a href="/cdn-cgi/l/email-protection#d4b7bbbaa0b5b7a094bdbab0bdb7b5a0bba6a6b5b0b5a6fab7bbb9"><span class="__cf_email__" data-cfemail="b9dad6d7cdd8dacdf9d0d7ddd0dad8cdd6cbcbd8ddd8cb97dad6d4">[email&#160;protected]</span></a>.</p>
+  </div>
+</div>
+
+<div class="page" id="page-privacy">
+  <div class="legal-content">
+    <h1>🔒 Privacy Policy</h1>
+    <p>At <strong>INDICATOR KILLS</strong>, we respect your privacy and are committed to protecting your personal information. This policy outlines how we collect, use, and safeguard your data.</p>
+    <h2>Information We Collect</h2>
+    <p>We may collect non-personal data such as browser type, device information, IP addresses, and usage statistics to improve our services. If you create an account or subscribe to our newsletter, we collect your email address and preferences.</p>
+    <h2>Use of Information</h2>
+    <p>Collected information is used to enhance user experience, improve website performance, provide relevant content, and send our weekly newsletter (with your consent).</p>
+    <h2>Cookies</h2>
+    <p>INDICATOR KILLS uses cookies to personalize your experience and remember your preferences. You can disable cookies in your browser settings, though some features may not function properly without them.</p>
+    <h2>Third-Party Services</h2>
+    <p>We may display ads through Google AdSense. These third-party vendors may use cookies to serve ads based on your browsing interests. We also use analytics tools to understand site traffic.</p>
+    <h2>GDPR Compliance</h2>
+    <p>For users in the European Union, you have the right to access, correct, or delete your personal data. You may also opt out of data processing at any time by contacting us.</p>
+    <h2>Data Security</h2>
+    <p>We implement reasonable technical and organizational measures to protect your data. However, no method of transmission over the internet is 100% secure.</p>
+    <h2>Changes to This Policy</h2>
+    <p>We may update this Privacy Policy from time to time. Updates will be posted on this page with a revised date.</p>
+    <h2>Contact Us</h2>
+    <p>If you have any questions, please contact us at <a href="/cdn-cgi/l/email-protection#a9cac6c7ddc8cadde9c0c7cdc0cac8ddc6dbdbc8cdc8db87cac6c4"><span class="__cf_email__" data-cfemail="89eae6e7fde8eafdc9e0e7ede0eae8fde6fbfbe8ede8fba7eae6e4">[email&#160;protected]</span></a>.</p>
+  </div>
+</div>
+
+<div class="page" id="page-terms">
+  <div class="legal-content">
+    <h1>📋 Terms & Conditions</h1>
+    <p>By accessing and using <strong>INDICATOR KILLS</strong>, you agree to comply with the following terms and conditions. Please read them carefully before using our services.</p>
+    <h2>Use of Content</h2>
+    <p>All content provided on INDICATOR KILLS is for educational and informational purposes only. Redistribution or commercial use of our content without explicit written permission is prohibited.</p>
+    <h2>User Responsibilities</h2>
+    <p>You are solely responsible for your trading and investment decisions. INDICATOR KILLS does not guarantee profits and is not liable for any financial losses incurred through trading activities.</p>
+    <h2>Intellectual Property</h2>
+    <p>All logos, designs, content, and code are the property of INDICATOR KILLS. Unauthorized use, duplication, or reverse engineering is strictly prohibited.</p>
+    <h2>Third-Party Services</h2>
+    <p>INDICATOR KILLS may display advertisements or affiliate links. We are not responsible for the content, practices, or reliability of third-party websites or services.</p>
+    <h2>Account Termination</h2>
+    <p>We reserve the right to terminate accounts that violate these terms, engage in spam, or misuse the platform in any way.</p>
+    <h2>Limitation of Liability</h2>
+    <p>INDICATOR KILLS's total liability for any claim shall not exceed the amount paid by you for our services in the preceding 12 months.</p>
+    <h2>Changes to Terms</h2>
+    <p>We reserve the right to update or modify these Terms & Conditions at any time. Continued use of the site after changes means you accept the updated terms.</p>
+    <h2>Governing Law</h2>
+    <p>These terms are governed by applicable laws. Any disputes shall be resolved through binding arbitration.</p>
+    <h2>Contact Us</h2>
+    <p>If you have any questions about these Terms & Conditions, please contact us at <a href="/cdn-cgi/l/email-protection#9efdf1f0eafffdeadef7f0faf7fdffeaf1ececfffaffecb0fdf1f3"><span class="__cf_email__" data-cfemail="85e6eaebf1e4e6f1c5ecebe1ece6e4f1eaf7f7e4e1e4f7abe6eae8">[email&#160;protected]</span></a>.</p>
+  </div>
+</div>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h3>📡 INDICATOR KILLS</h3>
+      <p>The most comprehensive trading indicator analysis platform. Community-driven insights, backtested accuracy, and expert education for serious traders.</p>
+      <div style="font-family:var(--font-mono);font-size:0.75rem;color:var(--text-dim);">
+        ⚠️ Not financial advice. Trade responsibly.
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <a onclick="showPage('home')">Home</a>
+      <a onclick="showPage('indicators')">Indicators</a>
+      <a onclick="showPage('dashboard')">Dashboard</a>
+      <a onclick="showPage('compare')">Compare Tool</a>
+      <a onclick="showPage('faq')">FAQ</a>
+      <a onclick="showPage('contact')">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Resources</h4>
+      <a onclick="showPage('blogs')">Blog</a>
+      <a onclick="showPage('education')">Education</a>
+      <a onclick="showPage('blogs')">Forex Guides</a>
+      <a onclick="showPage('blogs')">Crypto Guides</a>
+      <a onclick="showPage('blogs')">Strategy Guides</a>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <a onclick="showPage('disclaimer')">Disclaimer</a>
+      <a onclick="showPage('privacy')">Privacy Policy</a>
+      <a onclick="showPage('terms')">Terms & Conditions</a>
+      <a href="/cdn-cgi/l/email-protection#55363a3b21343621153c3b313c3634213a2727343134277b363a38"><span class="__cf_email__" data-cfemail="55363a3b21343621153c3b313c3634213a2727343134277b363a38">[email&#160;protected]</span></a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2025 INDICATOR KILLS. All rights reserved.</div>
+    <div style="color:var(--text-dim);">Data for educational purposes only. Not financial advice.</div>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- ─── JAVASCRIPT ─── -->
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+
+// ═══════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════
+
+const indicators = [
+  {
+    id: 'rsi', name: 'RSI', fullName: 'Relative Strength Index',
+    type: 'Momentum', author: 'J. Welles Wilder',
+    users: '4.2M', reviews: 12400,
+    overallAccuracy: 72,
+    timeframes: { '1m': 58, '5m': 64, '15m': 71, '1h': 78, '4h': 82, '1D': 75 },
+    bestTf: '4h',
+    assets: ['Forex', 'Crypto', 'Stocks', 'Futures'],
+    sentiment: { positive: 74, negative: 26 },
+    rating: 4.5,
+    description: 'Measures speed and magnitude of price changes. Oscillates between 0-100. Classic overbought/oversold indicator.',
+    tags: ['Oscillator', 'Overbought', 'Oversold', 'Momentum']
+  },
+  {
+    id: 'macd', name: 'MACD', fullName: 'Moving Avg Convergence Divergence',
+    type: 'Trend', author: 'Gerald Appel',
+    users: '3.8M', reviews: 9800,
+    overallAccuracy: 68,
+    timeframes: { '1m': 52, '5m': 58, '15m': 65, '1h': 74, '4h': 79, '1D': 76 },
+    bestTf: '4h',
+    assets: ['Forex', 'Stocks', 'Futures'],
+    sentiment: { positive: 71, negative: 29 },
+    rating: 4.3,
+    description: 'Trend-following momentum indicator showing relationship between two EMAs. Used for signal line crossovers.',
+    tags: ['Trend', 'Crossover', 'Momentum']
+  },
+  {
+    id: 'bb', name: 'BB', fullName: 'Bollinger Bands',
+    type: 'Volatility', author: 'John Bollinger',
+    users: '3.5M', reviews: 8700,
+    overallAccuracy: 70,
+    timeframes: { '1m': 55, '5m': 60, '15m': 68, '1h': 76, '4h': 80, '1D': 74 },
+    bestTf: '4h',
+    assets: ['Forex', 'Crypto', 'Stocks', 'Futures'],
+    sentiment: { positive: 77, negative: 23 },
+    rating: 4.4,
+    description: 'Three lines: middle SMA plus upper/lower bands at 2 standard deviations. Measures volatility and potential reversals.',
+    tags: ['Volatility', 'Squeeze', 'Reversal', 'Bands']
+  },
+  {
+    id: 'ichimoku', name: 'Ichimoku', fullName: 'Ichimoku Cloud',
+    type: 'Trend', author: 'Goichi Hosoda',
+    users: '1.9M', reviews: 5400,
+    overallAccuracy: 73,
+    timeframes: { '1m': 48, '5m': 55, '15m': 64, '1h': 76, '4h': 84, '1D': 82 },
+    bestTf: '4h',
+    assets: ['Forex', 'Crypto', 'Stocks'],
+    sentiment: { positive: 80, negative: 20 },
+    rating: 4.6,
+    description: 'Comprehensive indicator showing support/resistance, trend direction, momentum, and potential signals all in one.',
+    tags: ['Trend', 'Cloud', 'Support', 'Resistance', 'Multi-signal']
+  },
+  {
+    id: 'vwap', name: 'VWAP', fullName: 'Volume Weighted Avg Price',
+    type: 'Volume', author: 'James Elkins',
+    users: '2.1M', reviews: 6200,
+    overallAccuracy: 75,
+    timeframes: { '1m': 70, '5m': 76, '15m': 78, '1h': 74, '4h': 68, '1D': 65 },
+    bestTf: '15m',
+    assets: ['Stocks', 'Futures', 'Crypto'],
+    sentiment: { positive: 83, negative: 17 },
+    rating: 4.7,
+    description: 'Average price weighted by volume. Used by institutional traders as a benchmark and dynamic support/resistance.',
+    tags: ['Volume', 'Intraday', 'Institutional', 'Benchmark']
+  },
+  {
+    id: 'stoch', name: 'Stochastic', fullName: 'Stochastic Oscillator',
+    type: 'Momentum', author: 'George Lane',
+    users: '2.7M', reviews: 7300,
+    overallAccuracy: 66,
+    timeframes: { '1m': 51, '5m': 58, '15m': 65, '1h': 72, '4h': 76, '1D': 70 },
+    bestTf: '4h',
+    assets: ['Forex', 'Stocks', 'Crypto'],
+    sentiment: { positive: 68, negative: 32 },
+    rating: 4.1,
+    description: 'Compares closing price to price range over a period. Identifies overbought/oversold conditions and divergences.',
+    tags: ['Oscillator', 'Momentum', 'Divergence']
+  },
+  {
+    id: 'atr', name: 'ATR', fullName: 'Average True Range',
+    type: 'Volatility', author: 'J. Welles Wilder',
+    users: '1.8M', reviews: 4900,
+    overallAccuracy: 69,
+    timeframes: { '1m': 61, '5m': 67, '15m': 70, '1h': 72, '4h': 74, '1D': 73 },
+    bestTf: '4h',
+    assets: ['Forex', 'Crypto', 'Stocks', 'Futures'],
+    sentiment: { positive: 79, negative: 21 },
+    rating: 4.4,
+    description: 'Measures market volatility by decomposing the entire range of an asset price for that period.',
+    tags: ['Volatility', 'Stop Loss', 'Position Sizing']
+  },
+  {
+    id: 'ema', name: 'EMA', fullName: 'Exponential Moving Average',
+    type: 'Trend', author: 'Classic',
+    users: '5.1M', reviews: 15200,
+    overallAccuracy: 64,
+    timeframes: { '1m': 52, '5m': 57, '15m': 63, '1h': 70, '4h': 75, '1D': 79 },
+    bestTf: '1D',
+    assets: ['Forex', 'Crypto', 'Stocks', 'Futures'],
+    sentiment: { positive: 72, negative: 28 },
+    rating: 4.2,
+    description: 'Weighted moving average giving more importance to recent data. Faster to react than SMA, commonly used for crossover strategies.',
+    tags: ['Trend', 'Crossover', 'Filter', 'Dynamic Support']
+  },
+  {
+    id: 'cci', name: 'CCI', fullName: 'Commodity Channel Index',
+    type: 'Oscillator', author: 'Donald Lambert',
+    users: '890K', reviews: 2800,
+    overallAccuracy: 63,
+    timeframes: { '1m': 49, '5m': 55, '15m': 62, '1h': 68, '4h': 72, '1D': 70 },
+    bestTf: '4h',
+    assets: ['Forex', 'Futures', 'Stocks'],
+    sentiment: { positive: 64, negative: 36 },
+    rating: 3.9,
+    description: 'Measures current price level relative to average price over a period. Identifies overbought, oversold, and divergences.',
+    tags: ['Oscillator', 'Momentum', 'Divergence']
+  },
+  {
+    id: 'wma', name: 'WMA', fullName: 'Weighted Moving Average',
+    type: 'Trend', author: 'Classic',
+    users: '1.1M', reviews: 3400,
+    overallAccuracy: 62,
+    timeframes: { '1m': 50, '5m': 55, '15m': 61, '1h': 68, '4h': 73, '1D': 77 },
+    bestTf: '1D',
+    assets: ['Forex', 'Stocks', 'Futures'],
+    sentiment: { positive: 67, negative: 33 },
+    rating: 4.0,
+    description: 'Assigns greater weighting to recent data points. Balances between SMA smoothness and EMA responsiveness.',
+    tags: ['Trend', 'Moving Average', 'Filter']
+  },
+  {
+    id: 'obv', name: 'OBV', fullName: 'On Balance Volume',
+    type: 'Volume', author: 'Joseph Granville',
+    users: '1.3M', reviews: 4100,
+    overallAccuracy: 67,
+    timeframes: { '1m': 54, '5m': 60, '15m': 66, '1h': 72, '4h': 75, '1D': 78 },
+    bestTf: '1D',
+    assets: ['Stocks', 'Crypto', 'Forex'],
+    sentiment: { positive: 72, negative: 28 },
+    rating: 4.1,
+    description: 'Uses volume to predict price movements. Rising OBV signals bullish sentiment, falling OBV bearish.',
+    tags: ['Volume', 'Trend Confirmation', 'Divergence']
+  },
+  {
+    id: 'pivot', name: 'Pivot Points', fullName: 'Standard Pivot Points',
+    type: 'Support/Resistance', author: 'Classic',
+    users: '2.4M', reviews: 7100,
+    overallAccuracy: 71,
+    timeframes: { '1m': 62, '5m': 67, '15m': 72, '1h': 76, '4h': 74, '1D': 80 },
+    bestTf: '1D',
+    assets: ['Forex', 'Futures', 'Stocks'],
+    sentiment: { positive: 76, negative: 24 },
+    rating: 4.3,
+    description: 'Calculates key support and resistance levels based on previous period high, low, and close prices.',
+    tags: ['Support', 'Resistance', 'Levels', 'Floor Trading']
+  }
+];
+
+const blogs = [
+  {
+    id: 1, cat: 'Forex',
+    emoji: '💱', bgColor: 'linear-gradient(135deg,#0f2a3d,#1a4a6b)',
+    title: 'How to Use RSI Effectively in Forex Trading: A Complete Guide',
+    excerpt: 'RSI is one of the most popular indicators in forex. Learn how to set the right periods, identify divergences, and combine it with other tools.',
+    readTime: '8 min', date: 'Dec 15, 2024',
+    content: `
+      <h2>Understanding RSI in Forex Markets</h2>
+      <p>The Relative Strength Index (RSI) is arguably the most widely used momentum indicator in forex trading. Developed by J. Welles Wilder in 1978, this oscillator has stood the test of time because of its simplicity and versatility across different currency pairs and timeframes.</p>
+      <div class="highlight-box"><p>⚠️ Disclaimer: This article is for educational purposes only. Always conduct your own research before making trading decisions.</p></div>
+      <h2>The Optimal RSI Settings for Forex</h2>
+      <p>The default RSI period is 14, which works well for most currency pairs on the 4-hour and daily timeframes. However, many professional forex traders adjust this based on their strategy. Shorter periods (7-9) create a more sensitive oscillator that generates more signals but also more false positives. Longer periods (21-25) smooth out noise but may be slower to react to genuine momentum shifts.</p>
+      <p>For scalping on 5-minute and 15-minute charts, many traders find RSI(9) or RSI(7) more responsive. For swing trading on the 4H and Daily, RSI(14) or RSI(21) provides cleaner signals with fewer whipsaws.</p>
+      <h2>Classic Overbought and Oversold Levels</h2>
+      <p>The traditional interpretation uses 70 as overbought and 30 as oversold. However, in strongly trending markets, RSI can remain in overbought territory for extended periods. Experienced traders adjust these levels — using 80/20 in strong trends and sometimes 60/40 in ranging markets to better filter signals.</p>
+      <h2>RSI Divergence: The Hidden Edge</h2>
+      <p>One of the most powerful RSI techniques in forex is divergence trading. When price makes a new high but RSI makes a lower high, this bearish divergence signals weakening momentum and a potential reversal. Similarly, when price makes a new low but RSI makes a higher low, bullish divergence can precede significant rallies.</p>
+      <p>Divergence signals work best on the 1-hour and 4-hour charts. On shorter timeframes, market noise often creates false divergences that can mislead traders.</p>
+      <h2>Combining RSI with Other Indicators</h2>
+      <p>RSI performs best when combined with trend-following indicators. A common approach is to use RSI for timing entries while using a 200 EMA to determine the overall trend direction. Only taking RSI oversold signals in an uptrend (price above 200 EMA) and overbought signals in a downtrend dramatically improves the signal quality.</p>
+      <h2>Best Currency Pairs for RSI Trading</h2>
+      <p>RSI works exceptionally well on major currency pairs like EUR/USD, GBP/USD, and USD/JPY due to their higher liquidity and cleaner technical patterns. Exotic pairs with lower liquidity often show less reliable RSI signals due to wider spreads and irregular price movement.</p>
+      <h2>Conclusion</h2>
+      <p>RSI is a powerful tool when used correctly in forex trading. Focus on divergences, combine it with trend analysis, and always manage your risk properly. Remember that no indicator works 100% of the time — RSI is a probability tool, not a crystal ball.</p>
+    `
+  },
+  {
+    id: 2, cat: 'Crypto',
+    emoji: '₿', bgColor: 'linear-gradient(135deg,#1a1a00,#3d3d00)',
+    title: 'Best Indicators for Crypto Scalping in 2024',
+    excerpt: 'Crypto markets move fast. Discover which indicators give you the edge for short-term scalping strategies on BTC, ETH, and altcoins.',
+    readTime: '10 min', date: 'Dec 10, 2024',
+    content: `
+      <h2>Why Crypto Scalping Requires Special Indicators</h2>
+      <p>Cryptocurrency markets operate 24/7 and feature extreme volatility that dwarfs traditional markets. Bitcoin can move 5-10% in a single hour, while altcoins can swing 20-30% in a day. This environment demands indicators specifically calibrated for high-volatility, fast-moving assets.</p>
+      <div class="highlight-box"><p>⚠️ Scalping cryptocurrency involves significant risk. Capital losses are possible. This article is educational only.</p></div>
+      <h2>Top 5 Indicators for Crypto Scalping</h2>
+      <p>After analyzing thousands of crypto scalping strategies, the most consistently effective indicators are: VWAP for institutional reference levels, RSI with adjusted settings (typically RSI-9 or RSI-7), Bollinger Bands for squeeze setups, volume profile for key price levels, and the Stochastic RSI for timing precise entry points.</p>
+      <h2>VWAP: The Crypto Scalper's Anchor</h2>
+      <p>VWAP (Volume Weighted Average Price) is perhaps the most important tool for intraday crypto scalping. Institutional traders and market makers reference VWAP heavily, making it a self-fulfilling level that often acts as strong dynamic support and resistance. Scalpers look for reversion trades when price moves significantly above or below VWAP.</p>
+      <h2>Stochastic RSI for Precise Entries</h2>
+      <p>The Stochastic RSI combines the sensitivity of stochastic oscillators with RSI calculations to create a more responsive momentum indicator. For 1-5 minute crypto scalping, the StochRSI(3,3,14,14) setting produces clean signals at key overbought/oversold extremes. Wait for it to cross back through 80 (sell) or 20 (buy) for entry timing.</p>
+      <h2>Volume Analysis in Crypto</h2>
+      <p>Volume is the lifeblood of crypto scalping. Always look for volume confirmation on breakouts and entries. A price spike without volume often fails. Genuine moves are characterized by volume 2-3x above the 20-period average. Volume divergences — price moving in one direction while volume declines — are early warning signals of exhaustion.</p>
+      <h2>Time-of-Day Effects</h2>
+      <p>Crypto never sleeps, but liquidity isn't equal. The highest volume and cleanest setups typically occur during the overlap of US and European sessions (8AM-12PM EST) and the Asian session opening. Low-liquidity hours produce choppy, unreliable signals that can trap scalpers.</p>
+      <h2>Risk Management for Crypto Scalping</h2>
+      <p>Never risk more than 1-2% of your capital on any single scalp. Use tight stop losses (0.3-0.5% on liquid pairs) and target 2:1 or better reward-to-risk ratios. The high win rate required for scalping profitability makes consistent position sizing absolutely critical.</p>
+    `
+  },
+  {
+    id: 3, cat: 'Strategy',
+    emoji: '📊', bgColor: 'linear-gradient(135deg,#0d1f0d,#1a3d1a)',
+    title: 'MACD vs RSI: Which Indicator Wins in 2024?',
+    excerpt: 'An in-depth backtested comparison of MACD and RSI across multiple asset classes. Find out which one delivers better signals.',
+    readTime: '12 min', date: 'Dec 5, 2024',
+    content: `
+      <h2>The Great Debate: MACD vs RSI</h2>
+      <p>Every trader eventually faces this question: should I use MACD or RSI? Both are momentum indicators with decades of proven use, yet they work differently and excel in different conditions. Understanding their strengths and weaknesses can significantly improve your trading results.</p>
+      <div class="highlight-box"><p>⚠️ Past performance comparisons are for educational purposes. No indicator guarantees future results.</p></div>
+      <h2>How They Work Differently</h2>
+      <p>RSI measures the speed and magnitude of price movements, oscillating between 0 and 100. It's primarily used to identify overbought/oversold conditions and momentum divergences. MACD, on the other hand, measures the relationship between two exponential moving averages and is primarily a trend-following tool that also shows momentum through the histogram.</p>
+      <h2>Accuracy Comparison Across Timeframes</h2>
+      <p>Based on extensive historical analysis, RSI tends to outperform MACD on shorter timeframes (1H and below) due to its faster response to momentum changes. MACD generally shows better results on 4H and Daily charts because its trend-following nature aligns better with larger market structure. In our analysis of 10,000 historical signals across EUR/USD, BTC/USD, and SPY, RSI achieved 72% accuracy on the 4H chart vs MACD's 68%.</p>
+      <h2>When MACD Wins</h2>
+      <p>MACD excels in strongly trending markets. When a clear trend is established, MACD crossover signals — especially when the histogram confirms — produce high-probability continuation trades. Forex swing traders on the daily chart particularly benefit from MACD's trend-following capabilities.</p>
+      <h2>When RSI Wins</h2>
+      <p>RSI dominates in ranging and choppy markets. Its overbought/oversold extremes provide clear reversal signals when price is oscillating within a defined range. RSI divergences also tend to be more reliable and easier to identify than MACD divergences for most traders.</p>
+      <h2>The Winning Strategy: Use Both</h2>
+      <p>The most sophisticated traders don't choose between MACD and RSI — they combine them strategically. Use MACD to determine trend direction and RSI to time entries within that trend. When both agree, signal quality improves dramatically. When they diverge, wait for clarity before entering.</p>
+      <h2>Conclusion</h2>
+      <p>Neither MACD nor RSI is universally superior. The best indicator is the one you understand deeply and can apply consistently within a well-defined risk management framework. Test both extensively in your specific market before committing real capital.</p>
+    `
+  },
+  {
+    id: 4, cat: 'Stocks',
+    emoji: '📈', bgColor: 'linear-gradient(135deg,#1a0f1a,#2d1a3d)',
+    title: 'Using Bollinger Bands for Stock Market Swing Trading',
+    excerpt: 'Master the Bollinger Squeeze, band riding, and reversal strategies for swing trading equities.',
+    readTime: '9 min', date: 'Nov 28, 2024',
+    content: `
+      <h2>Bollinger Bands: More Than Just Lines on a Chart</h2>
+      <p>John Bollinger's creation is deceptively simple yet remarkably powerful. Three lines — a 20-period SMA in the middle, with upper and lower bands plotted 2 standard deviations away — create a dynamic channel that adapts to market volatility. Understanding how to read this channel is essential for stock swing trading.</p>
+      <div class="highlight-box"><p>⚠️ This guide is for educational purposes. Always manage risk carefully and consult a financial advisor.</p></div>
+      <h2>The Bollinger Squeeze: Predicting Explosive Moves</h2>
+      <p>The most powerful Bollinger Band setup is the squeeze. When the bands contract to historically narrow widths, it signals a period of low volatility that typically precedes a significant directional move. The Bandwidth indicator (the difference between the upper and lower bands) helps quantify this. When bandwidth reaches multi-month lows, be ready for a breakout.</p>
+      <h2>Band Riding: Trending Stock Strategy</h2>
+      <p>In strongly trending stocks, price often "rides" the upper or lower Bollinger Band for extended periods. A stock repeatedly touching or exceeding the upper band while remaining above the middle band is in a powerful uptrend. Don't fade these moves — trade with them. Enter on pullbacks to the middle band with stops below it.</p>
+      <h2>Mean Reversion Strategies</h2>
+      <p>For range-bound stocks, the bands provide natural mean reversion targets. When price touches the lower band with RSI below 30, it often signals a bounce toward the middle band (the 20-period SMA). Similarly, touches of the upper band with RSI above 70 can signal short-term weakness. Use these as probability setups, not certainties.</p>
+      <h2>Combining with Volume for Confirmation</h2>
+      <p>Bollinger Band signals gain significantly more reliability when confirmed by volume. A breakout above the upper band on 2x or greater average volume signals genuine buying pressure. A similar breakout on below-average volume is more likely to fail and reverse back inside the bands.</p>
+    `
+  },
+  {
+    id: 5, cat: 'Futures',
+    emoji: '⚡', bgColor: 'linear-gradient(135deg,#1a0a00,#3d1a00)',
+    title: 'Trading Futures with VWAP: Institutional Methods',
+    excerpt: 'Discover how professional futures traders use VWAP to identify high-probability entries and manage positions.',
+    readTime: '11 min', date: 'Nov 22, 2024',
+    content: `
+      <h2>Why VWAP Matters More in Futures</h2>
+      <p>VWAP is not just another technical indicator in futures markets — it's a fundamental execution benchmark used by institutions, hedge funds, and algorithmic trading systems to measure trading quality. When you trade futures, you're often on the other side of algorithms specifically designed to execute near VWAP, making it a true market structure level.</p>
+      <div class="highlight-box"><p>⚠️ Futures trading carries substantial risk of loss. This content is educational only.</p></div>
+      <h2>The Three VWAP Trading Setups</h2>
+      <p>Professional futures traders typically use three primary VWAP-based setups. First, the VWAP reclaim — when price breaks below VWAP intraday and then reclaims it with volume, signaling a potential long entry. Second, the VWAP rejection — when price approaches VWAP from below in a downtrend and fails to break through, confirming continuation lower. Third, the opening range VWAP confluence — when the opening range high or low aligns with VWAP, creating a high-conviction level.</p>
+      <h2>Anchored VWAP: The Professional Tool</h2>
+      <p>Standard VWAP resets each trading day. Anchored VWAP lets traders start the VWAP calculation from any significant price point — an earnings gap, a breakout point, or a major swing high or low. Anchored VWAP from key swing points often acts as powerful dynamic support and resistance across multiple trading sessions.</p>
+      <h2>VWAP Standard Deviations</h2>
+      <p>Adding 1 and 2 standard deviation bands above and below VWAP creates institutional-grade reference levels. Price at 2 standard deviations above VWAP in the E-mini S&P is considered statistically extended and prone to mean reversion. Professional traders use these levels for position management and scaling decisions.</p>
+    `
+  },
+  {
+    id: 6, cat: 'Strategy',
+    emoji: '🎯', bgColor: 'linear-gradient(135deg,#001a1a,#00333d)',
+    title: 'Risk Management: How to Never Blow Your Trading Account',
+    excerpt: 'The indicators mean nothing without proper risk management. Learn the position sizing and stop loss strategies used by professionals.',
+    readTime: '14 min', date: 'Nov 15, 2024',
+    content: `
+      <h2>The #1 Reason Traders Fail</h2>
+      <p>It's not a lack of good indicators or strategies. It's poor risk management. Studies show that over 70% of retail traders lose money, and the primary reason is not understanding how to manage the size of losses relative to wins. You can have a 40% win rate and still be extremely profitable — if your average win is significantly larger than your average loss.</p>
+      <div class="highlight-box"><p>⚠️ Trading involves real financial risk. Never trade with money you cannot afford to lose.</p></div>
+      <h2>The 1-2% Rule: Your Account's Lifeline</h2>
+      <p>The most fundamental rule of professional risk management is to never risk more than 1-2% of your total trading capital on any single trade. On a $10,000 account, that means maximum risk of $100-200 per trade. This rule sounds conservative, but it ensures that even a string of 10 consecutive losses only reduces your account by 10-20%, from which recovery is manageable.</p>
+      <h2>Position Sizing: The ATR Method</h2>
+      <p>Use the Average True Range (ATR) to calculate intelligent position sizes. Place your stop loss at 1.5-2x ATR from your entry point, then calculate your position size so that if the stop is hit, you lose exactly your predetermined risk amount. This method adapts your position size to current market volatility — taking smaller positions in volatile conditions and larger ones in quiet conditions.</p>
+      <h2>The Risk-Reward Ratio</h2>
+      <p>Never take a trade with less than 1.5:1 risk-reward ratio. With 2:1 risk-reward, you only need a 34% win rate to break even. At 3:1, you only need 25%. Maintaining minimum 2:1 risk-reward requirements filters out marginal setups and focuses your trading on high-quality opportunities.</p>
+      <h2>Psychological Risk Management</h2>
+      <p>Technical risk management fails without psychological discipline. Set daily loss limits (typically 3-5% of account) and walk away from the screen if reached. Revenge trading after losses is the fastest path to account destruction. Treat each trade as one instance in a long series of probabilistic outcomes.</p>
+    `
+  },
+  {
+    id: 7, cat: 'Forex',
+    emoji: '🌐', bgColor: 'linear-gradient(135deg,#001133,#002266)',
+    title: 'Ichimoku Cloud: The Complete Forex Strategy Guide',
+    excerpt: 'The Ichimoku cloud contains 5 components that together provide a complete trading system. Learn to read the cloud like a professional.',
+    readTime: '13 min', date: 'Nov 8, 2024',
+    content: `
+      <h2>Understanding the 5 Ichimoku Components</h2>
+      <p>The Ichimoku Kinko Hyo — translated as "one look equilibrium chart" — was developed by Japanese journalist Goichi Hosoda after 30 years of research before being published in 1969. Despite its complex appearance, it provides a complete trading system with trend identification, support/resistance, momentum, and signal generation all in one indicator.</p>
+      <div class="highlight-box"><p>⚠️ This guide is educational. Ichimoku trading, like all technical analysis, carries risk of financial loss.</p></div>
+      <h2>The Tenkan-sen and Kijun-sen</h2>
+      <p>The Tenkan-sen (Conversion Line, 9-period) and Kijun-sen (Base Line, 26-period) are the core lines. Their crossover generates primary trading signals. When Tenkan crosses above Kijun, it's a bullish signal; below, bearish. Crucially, the strength of the signal depends on where the crossover occurs relative to the cloud — above the cloud signals are strongest, inside are neutral, below are weakest.</p>
+      <h2>Reading the Kumo Cloud</h2>
+      <p>The cloud (Kumo) is formed by Senkou Span A and B — effectively the average of the previous two lines projected 26 periods forward. A thick cloud indicates strong support/resistance; a thin cloud suggests a weaker, more easily broken zone. The color of the cloud — green (bullish) or red (bearish) — also provides trend context.</p>
+      <h2>The Chikou Span Confirmation</h2>
+      <p>Many traders overlook the Chikou Span (lagging line) — simply the current closing price plotted 26 periods back. When the Chikou Span is above historical price, it confirms bullish momentum. When below, it confirms bearish momentum. For highest-probability Ichimoku trades, require Chikou Span confirmation in addition to the Tenkan/Kijun crossover and cloud position.</p>
+    `
+  },
+  {
+    id: 8, cat: 'Crypto',
+    emoji: '🚀', bgColor: 'linear-gradient(135deg,#1a0d00,#3d1f00)',
+    title: 'EMA Strategies for Altcoin Trading: 9/21/50 Setup',
+    excerpt: 'The exponential moving average crossover strategy is time-tested. Learn the 9/21 and 21/50 EMA setups specifically tuned for crypto altcoins.',
+    readTime: '7 min', date: 'Oct 30, 2024',
+    content: `
+      <h2>Why EMAs Work So Well in Crypto</h2>
+      <p>Exponential Moving Averages are particularly effective in cryptocurrency markets because crypto tends to exhibit strong, sustained trending behavior. Unlike forex where currencies oscillate in ranges, crypto assets often enter extended bull or bear trends driven by adoption cycles, halving events, and macro sentiment shifts. EMAs excel at identifying and riding these trends.</p>
+      <div class="highlight-box"><p>⚠️ Altcoin trading is extremely high risk. Many altcoins lose 90%+ of value. Educational purposes only.</p></div>
+      <h2>The 9/21 EMA for Short-Term Signals</h2>
+      <p>The 9/21 EMA crossover is one of the most widely used setups in crypto day trading. On the 4-hour chart, the 9 EMA crossing above the 21 EMA signals bullish momentum building, while the 21 crossing above the 9 signals bearish momentum. For altcoins, this crossover on the 4H chart with volume confirmation has historically provided strong entry signals during trending markets.</p>
+      <h2>The 21/50 EMA for Trend Confirmation</h2>
+      <p>For swing trading, the 21/50 EMA structure provides trend direction context. When the 21 EMA is above the 50 EMA, the intermediate trend is bullish. Price pullbacks to the 21 EMA in this configuration are buying opportunities. During bear markets, the 21 crossing below the 50 often marks significant trend changes and should trigger risk reduction.</p>
+      <h2>The EMA Fan: Identifying Strong Trends</h2>
+      <p>The EMA fan setup — where EMAs of 9, 21, 50, 100, and 200 are all aligned in order (price above 9, 9 above 21, 21 above 50, etc.) — identifies the strongest trending conditions for altcoins. These setups during crypto bull markets often produce the most significant percentage gains with cleaner technical structure.</p>
+    `
+  },
+  {
+    id: 9, cat: 'Stocks',
+    emoji: '🏦', bgColor: 'linear-gradient(135deg,#0d1a0d,#1a331a)',
+    title: 'Volume Profile vs VWAP: Which is Better for Stock Trading?',
+    excerpt: 'Two institutional favorites compared: Volume Profile and VWAP. Learn which one fits your trading style and how to combine them.',
+    readTime: '10 min', date: 'Oct 22, 2024',
+    content: `
+      <h2>Two Institutional Tools Compared</h2>
+      <p>Volume Profile and VWAP are both volume-based indicators used heavily by institutional traders, yet they serve different purposes and excel in different contexts. Understanding when to deploy each — and how to combine them — can provide a significant edge in stock trading.</p>
+      <div class="highlight-box"><p>⚠️ Volume analysis requires liquid securities. Less liquid stocks may produce unreliable signals.</p></div>
+      <h2>Volume Profile: Where the Money Was Traded</h2>
+      <p>Volume Profile shows horizontal histograms of trading volume at each price level over a specified period. The Point of Control (POC) — the price level with the highest volume — acts as a powerful magnet for price. High Volume Nodes (HVN) provide strong support/resistance, while Low Volume Nodes (LVN) are typically traversed quickly when price enters them.</p>
+      <h2>VWAP: Where the Money Is Trading</h2>
+      <p>While Volume Profile looks at historical accumulated volume, VWAP tracks the real-time volume-weighted average price of the current session. It's dynamic, updating with every trade, making it essential for intraday stock trading where institutional algorithms constantly reference it as an execution quality benchmark.</p>
+      <h2>The Winning Combination</h2>
+      <p>The most effective approach combines both: use Volume Profile to identify key structural levels (POC, value area high/low) and VWAP for real-time dynamic support/resistance. When a Volume Profile POC from a previous consolidation zone aligns with the current day's VWAP, the confluence creates extremely high-probability trade setups.</p>
+    `
+  }
+];
+
+const eduGuides = [
+  { emoji: '📘', title: 'How to Use RSI in Forex', desc: 'Complete guide to RSI settings, divergences, and entry timing for forex pairs.', time: '12 min read' },
+  { emoji: '🪙', title: 'Best Indicators for Crypto Scalping', desc: 'High-speed scalping setups for BTC, ETH, and altcoins using VWAP and StochRSI.', time: '15 min read' },
+  { emoji: '📉', title: 'MACD Crossover Strategies', desc: 'Professional MACD strategies including signal line, histogram, and divergence methods.', time: '10 min read' },
+  { emoji: '☁️', title: 'Reading Ichimoku Cloud', desc: 'The complete beginner to advanced guide on all five Ichimoku components.', time: '20 min read' },
+  { emoji: '📊', title: 'Bollinger Band Squeeze Setup', desc: 'Identify explosive breakouts before they happen with the BB squeeze technique.', time: '8 min read' },
+  { emoji: '⚖️', title: 'Position Sizing & Risk Management', desc: 'Calculate proper position sizes using ATR to protect your trading capital.', time: '11 min read' },
+  { emoji: '🎯', title: 'Support & Resistance with Pivot Points', desc: 'How floor traders calculate and use daily pivot points for intraday trading.', time: '9 min read' },
+  { emoji: '📈', title: 'EMA Crossover for Swing Trading', desc: 'Simple yet powerful EMA 9/21/50 strategies for swing traders.', time: '7 min read' },
+  { emoji: '💰', title: 'Futures Trading with VWAP', desc: 'Institutional VWAP methods applied to E-mini futures and commodity contracts.', time: '13 min read' }
+];
+
+const faqs = [
+  { q: 'What is INDICATOR KILLS?', a: 'INDICATOR KILLS is a community-powered platform that analyzes and reviews TradingView indicators. We provide historical accuracy data across multiple timeframes, community reviews, sentiment analysis, and educational guides to help traders make better decisions about which indicators to use.' },
+  { q: 'How is indicator accuracy calculated?', a: 'Accuracy percentages are derived from historical backtesting data combined with community-submitted analysis. We analyze indicator signals against historical price data across 6 timeframes. Important: past accuracy does not guarantee future performance. All data is for educational purposes only.' },
+  { q: 'Is INDICATOR KILLS free to use?', a: 'Yes, the core features of INDICATOR KILLS — including indicator search, accuracy data, timeframe analysis, and community reviews — are completely free. We offer a Premium membership for advanced analytics, unlimited comparisons, and exclusive content.' },
+  { q: 'Does INDICATOR KILLS provide financial advice?', a: 'No. INDICATOR KILLS is strictly an educational and informational platform. Nothing on this site should be construed as investment or financial advice. Always conduct your own research and consult with a licensed financial advisor before making trading decisions.' },
+  { q: 'Which indicators are best for beginners?', a: 'For beginners, we recommend starting with the Relative Strength Index (RSI), Moving Average Crossovers, and Bollinger Bands. These indicators are widely documented, have large communities, and are relatively easy to understand and apply.' },
+  { q: 'Can I compare two indicators side by side?', a: 'Yes! Our Comparison Tool lets you select any two indicators from our database and compare their accuracy across all timeframes, sentiment scores, best asset classes, and community ratings. Find the Compare tool in the main navigation.' },
+  { q: 'How do I submit an indicator for review?', a: 'You can request an indicator review through our Contact page. Provide the indicator name, TradingView script ID (if applicable), and any relevant information. Our community team reviews requests and adds qualifying indicators to our database.' },
+  { q: 'What timeframes does INDICATOR KILLS analyze?', a: 'We analyze all major trading timeframes: 1-minute (M1), 5-minute (M5), 15-minute (M15), 1-hour (H1), 4-hour (H4), and Daily (1D). Each timeframe has specific backtesting data to help traders select the optimal timeframe for each indicator.' },
+  { q: 'Which asset classes are covered?', a: 'INDICATOR KILLS covers all four major trading asset classes: Forex (currency pairs), Crypto (Bitcoin, Ethereum, and altcoins), Stocks (equities), and Futures (commodities and index futures). Each indicator is tagged with its most relevant asset classes.' },
+  { q: 'How accurate is the data on INDICATOR KILLS?', a: 'Our data is based on historical analysis and community reviews. While we strive for accuracy, markets are dynamic and past performance never guarantees future results. Always use our data as one factor in your research, not as a sole decision-making tool.' }
+];
+
+const affiliates = [
+  { emoji: '📊', name: 'TradingView Pro', desc: 'Advanced charting with premium indicators, alerts, and strategy testing.', action: 'Try Free' },
+  { emoji: '💱', name: 'Interactive Brokers', desc: 'Professional-grade broker with low commissions and advanced trading tools.', action: 'Open Account' },
+  { emoji: '🚀', name: 'Binance', desc: 'World\'s largest crypto exchange. Trade 300+ cryptocurrencies with deep liquidity.', action: 'Trade Crypto' },
+  { emoji: '📈', name: 'TD Ameritrade', desc: 'Feature-rich platform with thinkorswim for advanced technical analysis.', action: 'Learn More' }
+];
+
+// ═══════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════
+
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  const page = document.getElementById('page-' + id);
+  if (page) page.classList.add('active');
+  const navEl = document.getElementById('nav-' + id);
+  if (navEl) navEl.classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function toggleNav() {
+  document.getElementById('navLinks').classList.toggle('open');
+}
+
+function closeNav() {
+  document.getElementById('navLinks').classList.remove('open');
+}
+
+// ═══════════════════════════════════════
+// ANALYZE
+// ═══════════════════════════════════════
+
+function quickSearch(name) {
+  document.getElementById('mainSearch').value = name;
+  analyzeIndicator();
+}
+
+function analyzeIndicator() {
+  const query = document.getElementById('mainSearch').value.trim().toLowerCase();
+  if (!query) return;
+
+  const resultSection = document.getElementById('result-section');
+  const resultContent = document.getElementById('result-content');
+
+  // Find match
+  const found = indicators.find(ind =>
+    ind.name.toLowerCase() === query ||
+    ind.fullName.toLowerCase().includes(query) ||
+    ind.id === query
+  );
+
+  resultSection.style.display = 'block';
+
+  if (!found) {
+    resultContent.innerHTML = `
+      <div class="card" style="text-align:center;padding:2rem;">
+        <div style="font-size:2rem;margin-bottom:1rem;">🔍</div>
+        <div style="font-family:var(--font-display);font-size:1rem;color:var(--neon-orange);">INDICATOR NOT FOUND</div>
+        <p style="color:var(--text-dim);margin-top:0.5rem;">Try: RSI, MACD, Bollinger Bands, Ichimoku, VWAP, Stochastic, ATR, EMA</p>
+      </div>
+    `;
+    resultSection.scrollIntoView({ behavior: 'smooth' });
+    return;
+  }
+
+  renderIndicatorResult(found);
+  resultSection.scrollIntoView({ behavior: 'smooth' });
+}
+
+function renderIndicatorResult(ind) {
+  const resultContent = document.getElementById('result-content');
+  const tfs = ind.timeframes;
+  const maxTf = Math.max(...Object.values(tfs));
+
+  const tfHTML = Object.entries(tfs).map(([tf, val]) => {
+    let cls = val >= 78 ? 'best' : val >= 70 ? 'good' : val >= 60 ? 'mid' : 'low';
+    if (val === maxTf) cls = 'best';
+    return `
+      <div class="tf-cell ${cls}">
+        <div class="tf-label">${tf}</div>
+        <div class="tf-value">${val}%</div>
+        ${val === maxTf ? '<div class="best-label">BEST</div>' : ''}
+      </div>
+    `;
+  }).join('');
+
+  const assetHTML = ind.assets.map(a => `<span class="asset-badge ${a.toLowerCase()}">${a}</span>`).join('');
+  const stars = '★'.repeat(Math.floor(ind.rating)) + (ind.rating % 1 >= 0.5 ? '½' : '') + '☆'.repeat(5 - Math.ceil(ind.rating));
+  const scoreClass = ind.overallAccuracy >= 75 ? 'good' : ind.overallAccuracy >= 65 ? 'mid' : 'low';
+
+  const reviews = sampleReviews[ind.id] || [];
+
+  resultContent.innerHTML = `
+    <div class="result-header">
+      <div>
+        <div class="result-title">${ind.name}</div>
+        <div style="color:var(--text-secondary);margin:0.3rem 0;">${ind.fullName}</div>
+        <div class="result-meta">
+          <span class="result-badge badge-${ind.type.toLowerCase()}">${ind.type}</span>
+          ${ind.tags.map(t => `<span class="result-badge badge-momentum" style="background:rgba(255,255,255,0.05);color:var(--text-secondary);">${t}</span>`).join('')}
+        </div>
+        <div style="margin-top:0.8rem;font-size:0.85rem;color:var(--text-secondary);">${ind.description}</div>
+      </div>
+      <div class="accuracy-score">
+        <div class="big-num ${scoreClass}">${ind.overallAccuracy}%</div>
+        <div class="score-label">OVERALL ACCURACY</div>
+        <div class="stars" style="margin-top:0.5rem;">${'★'.repeat(Math.floor(ind.rating))}${'☆'.repeat(5-Math.floor(ind.rating))}</div>
+        <div style="font-size:0.75rem;color:var(--text-dim);">${ind.rating}/5 · ${ind.reviews.toLocaleString()} reviews</div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:1.5rem;">
+      <div class="card">
+        <div class="card-title">ACCURACY BY TIMEFRAME</div>
+        <div class="timeframe-grid" style="margin-top:0.8rem;">${tfHTML}</div>
+        <div style="margin-top:1rem;font-size:0.8rem;color:var(--text-dim);">
+          Best timeframe: <span style="color:var(--neon-green);font-weight:700;">${ind.bestTf}</span>
+          · Author: <span style="color:var(--text-secondary);">${ind.author}</span>
+          · Users: <span style="color:var(--neon-cyan);">${ind.users}</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="card" style="margin-bottom:1rem;">
+          <div class="card-title">ASSET CLASS RELEVANCE</div>
+          <div class="asset-grid">${assetHTML}</div>
+        </div>
+        <div class="card">
+          <div class="card-title">COMMUNITY SENTIMENT</div>
+          <div style="font-size:0.85rem;color:var(--text-secondary);margin-bottom:0.5rem;">Based on ${ind.reviews.toLocaleString()} reviews</div>
+          <div class="sentiment-bar">
+            <div class="sentiment-label">
+              <span class="pos">✅ Positive ${ind.sentiment.positive}%</span>
+              <span class="neg">❌ Negative ${ind.sentiment.negative}%</span>
+            </div>
+            <div class="sentiment-track">
+              <div class="sentiment-pos" style="width:${ind.sentiment.positive}%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PERFORMANCE CHART -->
+    <div class="card" style="margin-bottom:1.5rem;">
+      <div class="card-title">PERFORMANCE CHART — ACCURACY BY TIMEFRAME</div>
+      <div class="chart-container" style="margin-top:1rem;">
+        <div class="chart-bars">
+          ${Object.entries(tfs).map(([tf, val]) => {
+            const color = val >= 78 ? 'var(--neon-green)' : val >= 70 ? 'var(--neon-cyan)' : val >= 60 ? 'var(--neon-orange)' : 'var(--neon-red)';
+            const h = (val / 100) * 140;
+            return `
+              <div class="chart-bar-wrap">
+                <div class="chart-bar" style="height:${h}px;background:${color};opacity:0.8;" data-val="${val}%"></div>
+                <div class="bar-tf">${tf}</div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    </div>
+
+    <!-- REVIEWS -->
+    <div class="card" style="margin-bottom:1.5rem;">
+      <div class="card-title">COMMUNITY REVIEWS</div>
+      ${reviews.map(r => `
+        <div class="review-card">
+          <div class="review-header">
+            <span class="reviewer-name">${r.user}</span>
+            <span class="review-date">${r.date}</span>
+          </div>
+          <div class="stars" style="font-size:0.9rem;margin-bottom:0.4rem;">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</div>
+          <div class="review-text">${r.text}</div>
+        </div>
+      `).join('')}
+
+      <div class="review-form">
+        <div class="form-title">LEAVE A REVIEW — ${ind.name}</div>
+        <div class="form-group">
+          <label class="form-label">Your Rating</label>
+          <select class="form-select" id="revRating">
+            <option value="5">★★★★★ Excellent</option>
+            <option value="4">★★★★☆ Good</option>
+            <option value="3">★★★☆☆ Average</option>
+            <option value="2">★★☆☆☆ Below Average</option>
+            <option value="1">★☆☆☆☆ Poor</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Your Review</label>
+          <textarea class="form-textarea" id="revText" placeholder="Share your experience with ${ind.name}..."></textarea>
+        </div>
+        <button class="btn-primary" onclick="submitReview('${ind.name}')">SUBMIT REVIEW →</button>
+      </div>
+    </div>
+  `;
+}
+
+const sampleReviews = {
+  rsi: [
+    { user: 'FX_Trader_Pro', rating: 5, date: 'Dec 12, 2024', text: 'RSI on the 4H is my go-to for EUR/USD swing trades. Combined with a 200 EMA filter, the signal quality is excellent. Works best in ranging markets.' },
+    { user: 'CryptoScalper_99', rating: 4, date: 'Nov 30, 2024', text: 'Solid momentum indicator. I use RSI-9 for BTC scalping on the 15-minute chart. It struggles in strong trends where it stays overbought for hours.' },
+    { user: 'SwingMaster_T', rating: 5, date: 'Nov 18, 2024', text: 'RSI divergences on the daily chart have been incredibly reliable for me on stock markets. A must-have in any trading toolkit.' }
+  ],
+  macd: [
+    { user: 'TrendRider_FX', rating: 4, date: 'Dec 8, 2024', text: 'MACD is my primary trend-following tool. The histogram is particularly useful for gauging momentum strength. Works best in trending markets.' },
+    { user: 'DayTrader_X', rating: 3, date: 'Nov 25, 2024', text: 'Too lagging for day trading in my experience. Better suited for swing trading on 4H+ charts. Not great for scalping.' }
+  ],
+  bb: [
+    { user: 'VolatilityKing', rating: 5, date: 'Dec 10, 2024', text: 'Bollinger Band squeezes on BTC are some of the highest-probability setups I\'ve found. The explosion after a tight squeeze is remarkable.' },
+    { user: 'StockSwinger', rating: 4, date: 'Nov 28, 2024', text: 'Great for stock trading. The 20 SMA middle band acts as excellent dynamic support in uptrending stocks.' }
+  ],
+  vwap: [
+    { user: 'InstitutionalFX', rating: 5, date: 'Dec 14, 2024', text: 'VWAP is non-negotiable for intraday trading. I use it every single day. Once you understand how algorithms use it, the market makes much more sense.' },
+    { user: 'FuturesTrader_Z', rating: 5, date: 'Dec 1, 2024', text: 'Best intraday indicator period. E-mini S&P trades that align with VWAP have significantly higher win rates than those that don\'t.' }
+  ]
+};
+
+// ═══════════════════════════════════════
+// RENDER FUNCTIONS
+// ═══════════════════════════════════════
+
+function renderPopularIndicators() {
+  const grid = document.getElementById('popularGrid');
+  if (!grid) return;
+  grid.innerHTML = indicators.slice(0, 8).map(ind => indicatorCard(ind)).join('');
+}
+
+function renderAllIndicators() {
+  const grid = document.getElementById('allIndicatorsGrid');
+  if (!grid) return;
+  grid.innerHTML = indicators.map(ind => indicatorCard(ind)).join('');
+}
+
+function indicatorCard(ind) {
+  const scoreClass = ind.overallAccuracy >= 75 ? 'high' : 'mid';
+  return `
+    <div class="indicator-card" onclick="searchIndicator('${ind.name}')">
+      <div class="ind-name">${ind.name}</div>
+      <div class="ind-fullname">${ind.fullName}</div>
+      <div class="progress-bar">
+        <div class="progress-fill fill-${scoreClass === 'high' ? 'green' : 'cyan'}" style="width:${ind.overallAccuracy}%"></div>
+      </div>
+      <div class="ind-footer">
+        <div class="ind-accuracy ${scoreClass}">${ind.overallAccuracy}%</div>
+        <span class="ind-type">${ind.type}</span>
+      </div>
+      <div style="margin-top:0.6rem;font-size:0.72rem;color:var(--text-dim);">
+        Best: <span style="color:var(--neon-cyan)">${ind.bestTf}</span> · ${ind.users} users
+      </div>
+    </div>
+  `;
+}
+
+function searchIndicator(name) {
+  document.getElementById('mainSearch').value = name;
+  showPage('home');
+  analyzeIndicator();
+}
+
+function filterIndicators() {
+  const q = document.getElementById('indSearch').value.toLowerCase();
+  const cat = document.getElementById('indCat').value;
+  const asset = document.getElementById('indAsset').value;
+
+  const filtered = indicators.filter(ind => {
+    const matchQ = !q || ind.name.toLowerCase().includes(q) || ind.fullName.toLowerCase().includes(q);
+    const matchCat = !cat || ind.type === cat || ind.tags.includes(cat);
+    const matchAsset = !asset || ind.assets.includes(asset);
+    return matchQ && matchCat && matchAsset;
+  });
+
+  document.getElementById('allIndicatorsGrid').innerHTML = filtered.length ?
+    filtered.map(ind => indicatorCard(ind)).join('') :
+    '<p style="color:var(--text-dim);padding:2rem;">No indicators found. Try different filters.</p>';
+}
+
+function renderBlogPreviews() {
+  const grid = document.getElementById('blogPreviewGrid');
+  if (!grid) return;
+  grid.innerHTML = blogs.slice(0, 3).map(b => blogCard(b)).join('');
+}
+
+function renderAllBlogs() {
+  const grid = document.getElementById('allBlogsGrid');
+  if (!grid) return;
+  grid.innerHTML = blogs.map(b => blogCard(b)).join('');
+}
+
+function blogCard(b) {
+  return `
+    <div class="blog-card" onclick="openBlog(${b.id})">
+      <div class="blog-img" style="background:${b.bgColor};">${b.emoji}</div>
+      <div class="blog-body">
+        <div class="blog-cat">${b.cat}</div>
+        <div class="blog-title">${b.title}</div>
+        <div class="blog-excerpt">${b.excerpt}</div>
+        <div class="blog-meta">
+          <span class="blog-read">${b.date} · ${b.readTime}</span>
+          <span class="blog-read-btn">Read →</span>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function openBlog(id) {
+  const blog = blogs.find(b => b.id === id);
+  if (!blog) return;
+
+  document.getElementById('singleBlogContent').innerHTML = `
+    <div class="blog-content">
+      <div style="margin-bottom:1rem;">
+        <button class="btn-secondary" onclick="showPage('blogs')" style="padding:0.4rem 0.8rem;font-size:0.75rem;">← BACK TO BLOGS</button>
+      </div>
+      <div style="font-size:0.8rem;color:var(--neon-cyan);text-transform:uppercase;letter-spacing:2px;margin-bottom:0.5rem;">${blog.cat}</div>
+      <h1>${blog.title}</h1>
+      <div class="blog-info">
+        <span>📅 ${blog.date}</span>
+        <span>⏱️ ${blog.readTime}</span>
+        <span>✍️ INDICATOR KILLS Editorial</span>
+      </div>
+      <div class="disclaimer-banner">⚠️ This article is for educational purposes only. Not financial advice. Past performance does not guarantee future results.</div>
+      ${blog.content}
+      <div style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--border);">
+        <div style="font-family:var(--font-display);font-size:0.8rem;color:var(--text-dim);margin-bottom:1rem;">MORE ARTICLES</div>
+        <div class="grid-3">
+          ${blogs.filter(b => b.id !== id).slice(0, 3).map(b => blogCard(b)).join('')}
+        </div>
+      </div>
+    </div>
+  `;
+  showPage('blog-single');
+}
+
+function filterBlogs(cat, el) {
+  document.querySelectorAll('.active-tag').forEach(e => { e.style.color = ''; e.classList.remove('active-tag'); });
+  el.classList.add('active-tag');
+  el.style.color = 'var(--neon-cyan)';
+
+  const filtered = cat === 'all' ? blogs : blogs.filter(b => b.cat === cat);
+  document.getElementById('allBlogsGrid').innerHTML = filtered.map(b => blogCard(b)).join('');
+}
+
+function renderEducation() {
+  const grid = document.getElementById('eduGrid');
+  if (!grid) return;
+  grid.innerHTML = eduGuides.map(g => `
+    <div class="edu-card" onclick="showToast('Full guide coming soon! Subscribe to our newsletter for early access.')">
+      <div class="edu-icon">${g.emoji}</div>
+      <div class="edu-title">${g.title}</div>
+      <div class="edu-desc">${g.desc}</div>
+      <div style="margin-top:0.8rem;font-size:0.75rem;color:var(--neon-cyan);">📖 ${g.time}</div>
+    </div>
+  `).join('');
+}
+
+function renderFAQ() {
+  const list = document.getElementById('faqList');
+  if (!list) return;
+  list.innerHTML = faqs.map((faq, i) => `
+    <div class="faq-item" id="faq-${i}">
+      <div class="faq-question" onclick="toggleFaq(${i})">
+        <span>${faq.q}</span>
+        <span class="faq-arrow">+</span>
+      </div>
+      <div class="faq-answer">${faq.a}</div>
+    </div>
+  `).join('');
+}
+
+function toggleFaq(i) {
+  const item = document.getElementById('faq-' + i);
+  item.classList.toggle('open');
+}
+
+function renderDashboard() {
+  const favGrid = document.getElementById('favIndicators');
+  if (favGrid) {
+    const favs = [indicators[0], indicators[4], indicators[3]];
+    favGrid.innerHTML = favs.map(ind => `
+      <div class="fav-indicator">
+        <div>
+          <div class="fav-name">${ind.name}</div>
+          <div style="font-size:0.72rem;color:var(--text-dim);">${ind.type} · Best: ${ind.bestTf}</div>
+        </div>
+        <div class="fav-score">${ind.overallAccuracy}%</div>
+      </div>
+    `).join('');
+  }
+
+  const topGrid = document.getElementById('topPerforming');
+  if (topGrid) {
+    topGrid.innerHTML = [...indicators].sort((a, b) => b.overallAccuracy - a.overallAccuracy).slice(0, 4).map(ind => `
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:0.5rem 0;border-bottom:1px solid var(--border);">
+        <span style="font-size:0.85rem;color:var(--text-secondary);">${ind.name}</span>
+        <span style="font-family:var(--font-display);font-size:0.85rem;color:var(--neon-green);">${ind.overallAccuracy}%</span>
+      </div>
+    `).join('');
+  }
+
+  const actGrid = document.getElementById('recentActivity');
+  if (actGrid) {
+    const activities = [
+      '🔍 Searched: VWAP', '⭐ Rated: RSI (5 stars)', '📊 Compared: MACD vs BB',
+      '📰 Read: Crypto Scalping Guide', '🔔 Alert set: RSI > 70'
+    ];
+    actGrid.innerHTML = activities.map(a => `
+      <div style="font-size:0.82rem;color:var(--text-dim);padding:0.4rem 0;border-bottom:1px solid var(--border);">${a}</div>
+    `).join('');
+  }
+}
+
+function renderAffiliates() {
+  const grid = document.getElementById('affiliateGrid');
+  if (!grid) return;
+  grid.innerHTML = affiliates.map(a => `
+    <div class="affiliate-card">
+      <div class="affiliate-logo">${a.emoji}</div>
+      <div>
+        <div class="affiliate-name">${a.name}</div>
+        <div class="affiliate-desc">${a.desc}</div>
+      </div>
+      <button class="affiliate-btn" onclick="showToast('Redirecting to partner... (demo only)')">${a.action}</button>
+    </div>
+  `).join('');
+}
+
+function renderCompareTool() {
+  const sel1 = document.getElementById('cmp1');
+  const sel2 = document.getElementById('cmp2');
+  if (!sel1 || !sel2) return;
+  const opts = indicators.map(ind => `<option value="${ind.id}">${ind.name} — ${ind.fullName}</option>`).join('');
+  sel1.innerHTML = '<option value="">— Select Indicator A —</option>' + opts;
+  sel2.innerHTML = '<option value="">— Select Indicator B —</option>' + opts;
+}
+
+function runComparison() {
+  const id1 = document.getElementById('cmp1').value;
+  const id2 = document.getElementById('cmp2').value;
+
+  const cardA = document.getElementById('cmpCardA');
+  const cardB = document.getElementById('cmpCardB');
+  const result = document.getElementById('cmpResult');
+
+  if (id1) {
+    const ind = indicators.find(i => i.id === id1);
+    cardA.innerHTML = compactCard(ind);
+  }
+
+  if (id2) {
+    const ind = indicators.find(i => i.id === id2);
+    cardB.innerHTML = compactCard(ind);
+  }
+
+  if (id1 && id2) {
+    const a = indicators.find(i => i.id === id1);
+    const b = indicators.find(i => i.id === id2);
+    result.innerHTML = comparisonResult(a, b);
+  }
+}
+
+function compactCard(ind) {
+  if (!ind) return '';
+  const tfs = ind.timeframes;
+  return `
+    <div class="card">
+      <div style="font-family:var(--font-display);font-size:1.2rem;color:var(--neon-cyan);margin-bottom:0.3rem;">${ind.name}</div>
+      <div style="font-size:0.8rem;color:var(--text-secondary);margin-bottom:1rem;">${ind.fullName}</div>
+
+      <div class="card-title">ACCURACY BY TIMEFRAME</div>
+      <div class="timeframe-grid" style="margin:0.5rem 0 1rem;">
+        ${Object.entries(tfs).map(([tf, val]) => {
+          const maxVal = Math.max(...Object.values(tfs));
+          const cls = val === maxVal ? 'best' : val >= 70 ? 'good' : val >= 60 ? 'mid' : 'low';
+          return `<div class="tf-cell ${cls}"><div class="tf-label">${tf}</div><div class="tf-value">${val}%</div></div>`;
+        }).join('')}
+      </div>
+
+      <div class="card-title">SENTIMENT</div>
+      <div class="sentiment-bar" style="margin-top:0.5rem;">
+        <div class="sentiment-label">
+          <span class="pos">✅ ${ind.sentiment.positive}%</span>
+          <span class="neg">❌ ${ind.sentiment.negative}%</span>
+        </div>
+        <div class="sentiment-track"><div class="sentiment-pos" style="width:${ind.sentiment.positive}%"></div></div>
+      </div>
+    </div>
+  `;
+}
+
+function comparisonResult(a, b) {
+  const winner = a.overallAccuracy >= b.overallAccuracy ? a : b;
+  const loser = a.overallAccuracy >= b.overallAccuracy ? b : a;
+
+  return `
+    <div class="card" style="border-color:var(--neon-cyan);">
+      <div class="card-title">COMPARISON SUMMARY</div>
+      <div style="display:flex;justify-content:space-around;flex-wrap:wrap;gap:1rem;margin:1.2rem 0;">
+        ${[
+          { label: 'Overall Accuracy', aVal: a.overallAccuracy + '%', bVal: b.overallAccuracy + '%', winner: a.overallAccuracy >= b.overallAccuracy ? a.name : b.name },
+          { label: 'Community Rating', aVal: a.rating + '/5', bVal: b.rating + '/5', winner: a.rating >= b.rating ? a.name : b.name },
+          { label: 'Total Reviews', aVal: a.reviews.toLocaleString(), bVal: b.reviews.toLocaleString(), winner: a.reviews >= b.reviews ? a.name : b.name },
+          { label: 'Positive Sentiment', aVal: a.sentiment.positive + '%', bVal: b.sentiment.positive + '%', winner: a.sentiment.positive >= b.sentiment.positive ? a.name : b.name },
+          { label: 'Best Timeframe', aVal: a.bestTf, bVal: b.bestTf, winner: null },
+          { label: 'Type', aVal: a.type, bVal: b.type, winner: null }
+        ].map(row => `
+          <div style="min-width:120px;text-align:center;">
+            <div style="font-size:0.7rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:1px;margin-bottom:0.5rem;">${row.label}</div>
+            <div style="display:flex;align-items:center;justify-content:center;gap:0.5rem;">
+              <span style="font-family:var(--font-display);font-size:0.9rem;color:${row.winner === a.name ? 'var(--neon-green)' : 'var(--text-secondary)'};">${row.aVal}</span>
+              <span style="color:var(--text-dim);">vs</span>
+              <span style="font-family:var(--font-display);font-size:0.9rem;color:${row.winner === b.name ? 'var(--neon-green)' : 'var(--text-secondary)'};">${row.bVal}</span>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+
+      <div style="background:rgba(0,255,136,0.08);border:1px solid rgba(0,255,136,0.2);border-radius:6px;padding:1rem;text-align:center;margin-top:0.5rem;">
+        <div style="font-family:var(--font-display);color:var(--neon-green);font-size:0.85rem;margin-bottom:0.3rem;">VERDICT</div>
+        <div style="color:var(--text-secondary);font-size:0.88rem;">
+          <strong style="color:var(--neon-cyan);">${winner.name}</strong> edges out ${loser.name} with ${winner.overallAccuracy}% overall accuracy vs ${loser.overallAccuracy}%.
+          ${winner.name} performs best on the <strong style="color:var(--neon-green);">${winner.bestTf}</strong> timeframe.
+        </div>
+        <div style="font-size:0.75rem;color:var(--neon-orange);margin-top:0.5rem;">⚠️ Past accuracy is not a guarantee of future performance.</div>
+      </div>
+    </div>
+  `;
+}
+
+// ═══════════════════════════════════════
+// INTERACTIONS
+// ═══════════════════════════════════════
+
+function submitReview(indName) {
+  const rating = document.getElementById('revRating')?.value;
+  const text = document.getElementById('revText')?.value;
+  if (!text || text.length < 10) {
+    showToast('Please write at least 10 characters in your review.', 'warn');
+    return;
+  }
+  showToast(`✅ Review for ${indName} submitted! Thank you for contributing.`);
+  if (document.getElementById('revText')) document.getElementById('revText').value = '';
+}
+
+function subscribeNewsletter() {
+  const email = document.getElementById('nlEmail')?.value;
+  if (!email || !email.includes('@')) {
+    showToast('Please enter a valid email address.', 'warn');
+    return;
+  }
+  showToast('🎉 Subscribed! Your first Indicator Insights arrives Monday.');
+  if (document.getElementById('nlEmail')) document.getElementById('nlEmail').value = '';
+}
+
+function sendContact() {
+  const name = document.getElementById('ctName')?.value;
+  const email = document.getElementById('ctEmail')?.value;
+  const msg = document.getElementById('ctMsg')?.value;
+  if (!name || !email || !msg) {
+    showToast('Please fill in all fields.', 'warn');
+    return;
+  }
+  showToast('✅ Message sent! We\'ll respond within 24 hours.');
+}
+
+function showToast(msg, type) {
+  const toast = document.getEle
